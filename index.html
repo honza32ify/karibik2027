@@ -330,6 +330,8 @@ tr:last-child td{border-bottom:0}
 .chkadd{display:flex;gap:8px;padding:10px 12px 12px;border-top:.5px solid var(--sep)}
 .chkadd input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--fill);color:var(--ink)}
 .chkadd .btn{margin:0;flex:none;width:auto;padding:0 16px;min-height:44px}
+:root[data-theme=light],:root[data-theme=light] body{color-scheme:light!important}
+:root[data-theme=dark],:root[data-theme=dark] body{color-scheme:dark!important}
 </style>
 </head>
 <body>
@@ -778,7 +780,7 @@ document.addEventListener('click',e=>{
   const pt=e.target.closest('[data-ptype]');if(pt){const [sid,ty]=pt.dataset.ptype.split(':');const o=ls.get('ptype',{});o[sid]=o[sid]===ty?'':ty;ls.set('ptype',o);refreshPlan(sid);return}
   const wn=e.target.closest('[data-want]');if(wn){const [sid,id]=wn.dataset.want.split(':');let l=ls.get('plan-'+sid,[]);const has=l.includes(id);l=has?l.filter(x=>x!==id):[...l,id];ls.set('plan-'+sid,l);wn.classList.toggle('on',!has);wn.classList.toggle('tn',has);wn.textContent=has?'Chci vidět, přidat do plánu':'V našem plánu ✓';refreshPlan(sid);return}
   const m=e.target.closest('[data-my]');if(m){const s=ls.get('my',{});s[m.dataset.my]=!s[m.dataset.my];ls.set('my',s);m.classList.toggle('on',s[m.dataset.my]);m.classList.toggle('tn',!s[m.dataset.my]);m.textContent=s[m.dataset.my]?'Označeno jako náš výběr':'Označit jako náš výběr';refreshPlan(EX[m.dataset.my].stop);return}
-  const th=e.target.closest('[data-theme]');if(th){ls.set('theme',th.dataset.theme);applyTheme();th.parentElement.querySelectorAll('button').forEach(x=>{const on=x===th;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});return}
+  const th=e.target.closest('button[data-th]');if(th){ls.set('theme',th.dataset.th);applyTheme();th.parentElement.querySelectorAll('button').forEach(x=>{const on=x===th;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});return}
   if(e.target.closest('[data-close]'))closeSheet();
 });
 
@@ -935,7 +937,8 @@ function drawRoute(){if(!LAND.d)return;const {s,st}=routeSVG(false);route.innerH
   const LCc=RLC;$('#legs').innerHTML=LEGS.map((l,i)=>`<div class="row${i===cur?' cur':''}${i<st.leg?' past':''}"><span class="num" style="background:${LCc[i]}">${i+1}</span><span class="t"><b>${RP[l[0]][2]} → ${RP[l[1]][2]}</b><small>${l[5]} → ${l[6]}</small></span><span class="when"><b>${dur(l)}</b><small>${l[4]} nm, ~${Math.round(l[4]*1.852/10)*10} km</small></span></div>`).join('')}
 setInterval(()=>{drawRoute();renderToday();renderHome()},3e5);
 const flight=()=>ls.get('flight','A');
-function applyTheme(){const m=ls.get('theme','auto');document.documentElement.style.colorScheme=m==='auto'?'light dark':m;document.querySelectorAll('meta[name=theme-color]').forEach(mc=>{const l=/light/.test(mc.media);mc.content=m==='dark'?'#000000':m==='light'?'#f2f2f7':(l?'#f2f2f7':'#000000')})}
+function applyTheme(){const m=ls.get('theme','auto'),r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m);document.querySelectorAll('meta[name=theme-color]').forEach(mc=>{const l=/light/.test(mc.media);mc.content=m==='dark'?'#000000':m==='light'?'#f2f2f7':(l?'#f2f2f7':'#000000')})}
+new MutationObserver(()=>{const m=ls.get('theme','auto');if(m!=='auto'&&document.documentElement.getAttribute('data-theme')!==m)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
 applyTheme();
 const plural=(n,a,b,c)=>n===1?a:(n>1&&n<5?b:c);
 const TO={sd:'do Santo Dominga',ag:'na Antiguu',mq:'na Martinik',gp:'na Guadeloupe',kn:'na St Kitts',sx:'na Sint Maarten'},FROM={sd:'ze Santo Dominga',ag:'z Antiguy',mq:'z Martiniku',gp:'z Guadeloupe',kn:'ze St Kitts',sx:'ze Sint Maartenu'};
@@ -1010,7 +1013,7 @@ function tryGeo(){try{if(!navigator.permissions||!navigator.geolocation)return;n
 const NEWS=[['29. 11. 2026, 00:40','Do checklistu můžete přidávat vlastní položky a zase je mazat.'],['29. 11. 2026, 00:30','V Menu přepnete světlý nebo tmavý vzhled. Moře na mapách je modřejší, aby ostrovy byly lépe vidět.'],['29. 11. 2026, 01:00','Nový vzhled aplikace: příběhy zastávek, dlaždice, plovoucí lišta, která se při scrollování schová, a živý odpočet do odletu, připlutí a odplutí. Nové upozornění se zvonečkem a připomenutí v Kalendáři.'],['28. 11. 2026, 23:00','Mapa míst u zastávky se po klepnutí otevře jako velká mapa se silnicemi a leteckým pohledem (potřebuje internet).'],['28. 11. 2026, 22:30','Fotky u 14 dalších míst a 4 jídel ze St Kitts a Sint Maarten.'],['28. 11. 2026, 20:00','Mapa trasy se po klepnutí zvětší, dá se přibližovat a ukazuje, kde bude loď ve 12:00 a 24:00. Nová ikona aplikace.'],['28. 11. 2026, večer','Hodnocení míst hvězdičkami (5 = musíte vidět). Náš plán u každé zastávky: výlet ZFP, vlastní objevování, nebo kombinace, se souhrnem v přehledu zastávek a na úvodní stránce.'],['28. 11. 2026','Nová úvodní stránka s nápady podle zastávky, tipy na lodi a nadcházejícími událostmi. Mapa trasy s polohou lodi a časy plavby. Mapa míst u každé zastávky a vzdálenosti od přístavu. Menu vpravo nahoře. Historie a zajímavosti u ostrovů a památek, 14 nových míst. Autentické fotky jídel.']];
 function menuSheet(){const nm=ls.get('name','Vítámvás');const n=new Date();
   openSheet(`<h1>Menu</h1>
-  <h2>Vzhled</h2><div class="seg" role="group" aria-label="Vzhled" style="margin:0 0 4px">${[['auto','Podle telefonu'],['light','Světlý'],['dark','Tmavý']].map(x=>`<button type="button" data-theme="${x[0]}" class="${ls.get('theme','auto')===x[0]?'on':''}" aria-pressed="${ls.get('theme','auto')===x[0]}">${x[1]}</button>`).join('')}</div>
+  <h2>Vzhled</h2><div class="seg" role="group" aria-label="Vzhled" style="margin:0 0 4px">${[['auto','Podle telefonu'],['light','Světlý'],['dark','Tmavý']].map(x=>`<button type="button" data-th="${x[0]}" class="${ls.get('theme','auto')===x[0]?'on':''}" aria-pressed="${ls.get('theme','auto')===x[0]}">${x[1]}</button>`).join('')}</div>
   <h2>Před cestou</h2><div class="group" id="check"></div>
   <h2>Termíny</h2><div class="group">${events().filter(e=>e.d>n).slice(0,8).map(e=>`<div class="row"><span class="t"><b>${esc(e.t)}</b><small>${esc(e.lab)}</small></span><span class="when">${relDay(e.d)}</span></div>`).join('')||'<div class="row"><span class="t"><b>Žádné další termíny</b></span></div>'}</div>
   <h2>Moje výlety z tabulky</h2><div class="txt"><p style="margin:0">Podle příjmení najdu váš řádek v tabulce přihlášek a výlety s „ano“ ukážu na úvodní stránce. Funguje v nainstalované aplikaci s internetem.</p>
