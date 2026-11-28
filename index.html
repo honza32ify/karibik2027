@@ -1195,7 +1195,7 @@ function go(){let h=(location.hash||'#dnes').slice(1),v=h;if(!VIEWS.includes(h))
 $('#back').onclick=()=>{location.hash='#zastavky'};
 window.addEventListener('hashchange',go);
 renderToday();renderHome();renderSched();renderStopsList();go();loadSignups();tryGeo();
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
