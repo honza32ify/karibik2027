@@ -337,6 +337,8 @@ tr:last-child td{border-bottom:0}
 .serr{margin:10px 0 0;color:var(--or);font-size:14px}
 .lnk{border:0;background:none;padding:0;font:inherit;color:var(--red);cursor:pointer}
 #syncbox .row .chip{border:0;font-family:inherit;cursor:pointer;margin-left:6px}
+.adm{margin:0 4px}.adm summary{color:var(--sec);font-size:14px;cursor:pointer;padding:8px 0;list-style:none}.adm summary::-webkit-details-marker{display:none}
+#admbox .row .chip{border:0;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1025,8 +1027,9 @@ function menuSheet(){const nm=ls.get('name','Vítámvás');const n=new Date();
   <h2>Moje výlety z tabulky</h2><div class="txt"><p style="margin:0">Podle příjmení najdu váš řádek v tabulce přihlášek a výlety s „ano“ ukážu na úvodní stránce. Funguje v nainstalované aplikaci s internetem.</p>
   <div class="field"><input id="nmin" type="text" value="${esc(nm)}" placeholder="Příjmení" autocomplete="family-name"><button class="btn sm" type="button" id="nmsave">Uložit</button></div><small id="nmst" style="color:var(--sec)"></small></div>
   <h2>Rychle</h2><div class="group"><a class="row" href="#itinerar"><span class="t"><b>Itinerář</b></span>${CHEV}</a><a class="row" href="#zastavky"><span class="t"><b>Zastávky</b></span>${CHEV}</a><a class="row" href="#lod"><span class="t"><b>Loď a paluby</b></span>${CHEV}</a><a class="row" href="#info"><span class="t"><b>Placení a praktické info</b></span>${CHEV}</a></div>
-  <h2>Co je nového v aplikaci</h2><div class="group">${NEWS.map(x=>`<div class="row"><span class="t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join('')}</div>`,()=>{});
-  renderCheck();
+  <h2>Co je nového v aplikaci</h2><div class="group">${NEWS.map(x=>`<div class="row"><span class="t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span></div>`).join('')}</div>
+  <div id="admbox" style="margin-top:24px">${adminHTML()}</div>`,()=>{});
+  renderCheck();loadAdm();
   $('#nmsave').onclick=()=>{ls.set('name',$('#nmin').value.trim());$('#nmst').textContent='Uloženo, načítám tabulku…';loadSignups().then(()=>{$('#nmst').textContent=ls.get('myauto',[]).length?`Nalezeno výletů: ${ls.get('myauto',[]).length}.`:'V tabulce jsem nic nenašel, nebo se nedala načíst.'})}}
 function renderSched(){const f=flight();$('#fa').classList.toggle('on',f==='A');$('#fb').classList.toggle('on',f==='B');const di=dayIdx();
   $('#sched').innerHTML=DAYS.map((d,i)=>{const st=S.find(x=>x.id===d[3]);return `<div class="day${i===di?' now':''}"><div class="d">${d[0]}<small>${d[1]}</small></div><div><div class="ev">${d[2].filter(e=>!e[2]||e[2]===f).map(e=>`<span class="tm">${e[0]}</span><span>${esc(e[1])}</span>`).join('')}</div>${st?`<a class="go" href="#${st.id}">Průvodce ${CHEV}</a>`:''}${d[4]?`<div style="font-size:13px;color:var(--sec);margin-top:6px">${esc(d[4])}</div>`:''}</div></div>`}).join('')}
@@ -1232,14 +1235,14 @@ const APP_URL='https://honza32ify.github.io/karibik2027/';
 const appBox=()=>`<div class="card" style="margin:0 0 12px"><b style="display:block;font-size:17px">Poslat aplikaci</b><p style="margin:4px 0 0;color:var(--sec);font-size:15px">Jen odkaz ke stažení. Příjemce dostane čistou aplikaci a do vaší skupiny se tím nedostane.</p><div class="btns" style="margin:10px 0 0"><button class="btn tn" type="button" data-sync="app">Poslat odkaz na aplikaci</button></div></div>`;
 function syncHTML(){return appBox()+syncHTML2()}
 function syncHTML2(){const g=ls.get('grp',null),nm=esc(ls.get('gname',''));
-  if(!g)return `<div class="card" style="margin:0"><b style="display:block;font-size:17px">Společná skupina</b><p style="margin:4px 0 10px;color:var(--sec);font-size:15px">Sdílejte plán výletů a checklist s parťákem na cestu. Uvidí je jen ten, komu pošlete pozvánku do skupiny a koho zakladatel schválí.</p>
+  if(!g)return `<div class="card" style="margin:0"><b style="display:block;font-size:17px">Společná skupina</b><p style="margin:4px 0 10px;color:var(--sec);font-size:15px">Sdílejte plán výletů a checklist s parťákem na cestu. Uvidí je jen ten, komu pošlete pozvánku do skupiny a koho zakladatel schválí. Správce aplikace vidí jen jména členů skupin, ne jejich plán ani checklist.</p>
     <label class="fl">Vaše jméno<input id="gnm" type="text" maxlength="40" value="${nm}" placeholder="např. Honza" autocomplete="given-name"></label>
     <div class="btns" style="margin:10px 0 0"><button class="btn" type="button" data-sync="create">Založit skupinu</button></div>
     <label class="fl" style="margin-top:14px">Máte kód od někoho jiného?<input id="gcode" type="text" placeholder="Vložte kód nebo celou zprávu" autocomplete="off" autocapitalize="off"></label>
     <div class="btns" style="margin:10px 0 0"><button class="btn tn" type="button" data-sync="join">Požádat o připojení</button></div>${syncErr?`<p class="serr">${esc(syncErr)}</p>`:''}</div>`;
   if(g.status==='pending')return `<div class="card" style="margin:0"><b style="display:block;font-size:17px">Čekáte na schválení</b><p style="margin:4px 0 0;color:var(--sec);font-size:15px">Zakladatel skupiny vaši žádost uvidí v aplikaci. Po schválení se vám plán a checklist načtou samy.</p><div class="btns" style="margin:10px 0 0"><button class="btn tn" type="button" data-sync="cancel">Zrušit žádost</button></div>${syncErr?`<p class="serr">${esc(syncErr)}</p>`:''}</div>`;
   const me=devId().id,own=g.role==='owner';
-  return `<b style="display:block;font-size:17px;margin:0 4px 8px">Naše skupina</b><div class="group">${(g.members||[]).map(m=>`<div class="row"><span class="t"><b>${esc(m.n)}${m.id===me?' (vy)':''}</b><small>${m.owner?'zakladatel skupiny':'člen'}</small></span>${own&&m.id!==me?`<button class="chip" type="button" data-sync="remove:${m.id}">Odebrat</button>`:''}</div>`).join('')}
+  return `<b style="display:block;font-size:17px;margin:0 4px 8px">Naše skupina</b><p style="margin:-4px 4px 8px;color:var(--sec);font-size:13px">Správce aplikace vidí jen jména členů, ne váš plán ani checklist.</p><div class="group">${(g.members||[]).map(m=>`<div class="row"><span class="t"><b>${esc(m.n)}${m.id===me?' (vy)':''}</b><small>${m.owner?'zakladatel skupiny':'člen'}</small></span>${own&&m.id!==me?`<button class="chip" type="button" data-sync="remove:${m.id}">Odebrat</button>`:''}</div>`).join('')}
     ${(g.pending||[]).map(p=>`<div class="row"><span class="t"><b>${esc(p.n)}</b><small>žádá o připojení</small></span><button class="chip t" type="button" data-sync="approve:${p.id}">Schválit</button><button class="chip" type="button" data-sync="deny:${p.id}">Odmítnout</button></div>`).join('')}</div>
     ${own?'':'<p style="margin:10px 4px 0;color:var(--sec);font-size:13px">Koho pozvete, toho musí schválit zakladatel skupiny.</p>'}<div class="btns" style="margin:12px 0 0"><button class="btn" type="button" data-sync="invite">Pozvat do naší skupiny</button><button class="btn tn" type="button" data-sync="copy">Zkopírovat kód</button></div>
     <p style="margin:8px 4px 0;color:var(--sec);font-size:13px">${syncErr?esc(syncErr):g.last?'Synchronizováno '+new Date(g.last).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'Synchronizuji…'} · <button type="button" class="lnk" data-sync="leave">Opustit skupinu</button></p>`}
@@ -1263,6 +1266,20 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)doSync()});
 addEventListener('online',doSync);
 setInterval(()=>{if(!document.hidden)doSync()},90000);
+/* ---------- správa ---------- */
+let admData=null,admErr='';
+function adminHTML(){const c=ls.get('admin','');
+  if(!c)return `<details class="adm"><summary>Správa aplikace</summary><div class="card" style="margin:8px 0 0"><label class="fl">Správcovský kód<input id="admc" type="password" autocomplete="off"></label><div class="btns" style="margin:10px 0 0"><button class="btn tn" type="button" data-adm="login">Přihlásit</button></div>${admErr?`<p class="serr">${esc(admErr)}</p>`:''}</div></details>`;
+  const fm=d=>d?new Date(d).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'–';
+  return `<h2>Správa aplikace</h2>${admErr?`<p class="serr" style="margin:0 20px 8px">${esc(admErr)}</p>`:''}${admData?`<p style="margin:0 20px 8px;color:var(--sec);font-size:14px">Skupin: ${admData.length}, lidí: ${admData.reduce((s,g)=>s+g.members.length,0)}. Obsah skupin nevidíte.</p><div class="group">${admData.map(g=>`<div class="row"><span class="t"><b>${g.members.map(m=>esc(m.n)+(m.owner?' (zakladatel)':'')).join(', ')}</b><small>Poslední aktivita ${fm(g.last)} · položek ${g.items}${g.pending?` · čeká žádostí: ${g.pending}`:''}</small></span><button class="chip" type="button" data-adm="del:${g.gid}">Smazat</button></div>`).join('')||'<div class="row"><span class="t"><b>Zatím žádné skupiny</b></span></div>'}</div>`:'<p style="margin:0 20px;color:var(--sec)">Načítám…</p>'}
+  <p style="margin:8px 20px 0;font-size:13px"><button type="button" class="lnk" style="color:var(--tint)" data-adm="reload">Obnovit</button> · <button type="button" class="lnk" data-adm="logout">Odhlásit správce</button></p>`}
+function refreshAdm(){const el=$('#admbox');if(el)el.innerHTML=adminHTML()}
+async function loadAdm(){const c=ls.get('admin','');if(!c)return;try{const r=await api({op:'admin_list',code:c});if(r.ok){admData=r.j.groups;admErr=''}else if(r.code===403){rawSet('admin','');admErr='Kód nesedí.'}else admErr='Přehled se nepodařilo načíst.'}catch(e){admErr='Bez spojení.'}refreshAdm()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b)return;e.preventDefault();const [a,tg]=b.dataset.adm.split(':');
+  if(a==='login'){const v=(($('#admc')||{}).value||'').trim();if(!v)return;rawSet('admin',v);admData=null;admErr='';refreshAdm();loadAdm()}
+  else if(a==='logout'){rawSet('admin','');admData=null;admErr='';refreshAdm()}
+  else if(a==='reload'){admData=null;refreshAdm();loadAdm()}
+  else if(a==='del'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Opravdu smazat?';return}b.disabled=true;try{const r=await api({op:'admin_delete',code:ls.get('admin',''),target:tg});if(r.ok){admData=r.j.groups;admErr=''}else admErr='Smazání se nepovedlo.'}catch(x){admErr='Bez spojení.'}refreshAdm()}});
 const VIEWS=['dnes','itinerar','zastavky','lod','info'];
 function go(){let h=(location.hash||'#dnes').slice(1),v=h;if(!VIEWS.includes(h))v=renderStop(h)?'stop':'dnes';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
