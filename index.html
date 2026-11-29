@@ -346,14 +346,38 @@ tr:last-child td{border-bottom:0}
 .fl{display:block;font-size:14px;color:var(--sec);font-weight:500}
 .fl input{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);padding:11px 12px;border-radius:12px;border:0;background:var(--fill)}
 .serr{margin:10px 0 0;color:var(--or);font-size:14px}
-.tipc{background:var(--card);border-radius:14px;margin:0 16px;padding:14px 16px;display:grid;gap:12px}
-.tipc .tr b,.dtip .tr b{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sec);margin-bottom:3px}
-.tipc .tr p,.dtip .tr p{margin:0;line-height:1.45}
-.dtip .tr p+p{margin-top:6px}.dtip .tr p span{font-weight:600}
-.tipc .tw b,.dtip .tw b{color:var(--or)}
+:root{--ort:light-dark(#a35200,#ffb340)}
+.pedit{border:0;background:none;color:var(--tint);font:500 15px inherit;font-family:inherit;padding:6px 2px;cursor:pointer}
+.ptg{background:var(--tintbg);color:var(--tint);font-weight:600;font-size:13px;padding:4px 10px;border-radius:20px}
+.pc1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--sec)}
+.pct{margin:12px 0}.pct b{display:block;font-size:20px;font-weight:700}.pct small{display:block;font-size:14px;color:var(--sec)}
+.pcl{border-left:2px solid var(--sep);margin:0 0 12px 6px;padding-left:14px}.pcl div{display:flex;gap:10px;padding:4px 0;font-size:15px}.pcl span{width:44px;flex:none;font-weight:600;font-size:14px;color:var(--tint)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.pchips span{display:inline-flex;align-items:center;gap:6px;background:var(--fill);border-radius:20px;padding:6px 11px;font-size:13px;font-weight:500}.pchips .w{background:var(--orbg);color:var(--ort);font-weight:600}
+.pchips svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chv{width:18px;height:18px;flex:none;fill:none;stroke:var(--sec);stroke-width:2.2;stroke-linecap:round;transition:transform .2s}details[open]>summary .chv{transform:rotate(180deg)}
+.ptabs{margin:16px 0 14px}
+.psteps{display:grid;gap:8px;margin:0 16px}.pstep{background:var(--card);border-radius:16px;overflow:hidden}
+.pstep summary,.pstep.plain{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;list-style:none;cursor:pointer}.pstep.plain{cursor:default}.pstep summary::-webkit-details-marker,.tacc summary::-webkit-details-marker{display:none}
+.pstep .pt{width:46px;flex:none;font-weight:700;font-size:15px;color:var(--tint);padding-top:1px}
+.pstep .pn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pstep .pn b{font-weight:600;font-size:16px}.pstep .pn small{font-size:13px;color:var(--sec)}
+.pstep .pn em{align-self:flex-start;font-style:normal;background:var(--orbg);color:var(--ort);font-size:12px;font-weight:600;border-radius:10px;padding:2px 8px}
+.pbody{padding:0 14px 14px 72px;display:grid;gap:10px;font-size:14px;line-height:1.45}
+.pl{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--sec);text-transform:uppercase}
+.pw{background:var(--orbg);border-radius:10px;padding:8px 10px}.pw .pl{color:var(--ort)}
+.lnk2{border:0;background:none;padding:0;font:inherit;font-size:14px;color:var(--tint);cursor:pointer;text-align:left}
+.phd{display:flex;justify-content:space-between;align-items:baseline;margin:0 20px 8px;font-size:16px}.phd span{font-size:14px;color:var(--sec)}
+.pack{background:var(--card);border-radius:16px;margin:0 16px;overflow:hidden}
+.pack label{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--sep);cursor:pointer}.pack label:last-child{border:0}
+.pack input{width:22px;height:22px;accent-color:var(--tint);margin:0;flex:none}
+.pack span{display:flex;flex-direction:column;flex:1;min-width:0}.pack b{font-weight:400;font-size:16px}.pack small{font-size:12px;color:var(--sec)}.pack label.on b{color:var(--sec);text-decoration:line-through}
+.pfood{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 16px 8px;font-size:14px;line-height:1.45}.pfood small{color:var(--tint);font-weight:600;font-size:13px}.pfood p{margin:2px 0 0}
+.tacc{background:var(--card);border-radius:14px;margin:0 16px;overflow:hidden}.tacc details{border-bottom:1px solid var(--sep)}.tacc details:last-child{border:0}
+.tacc summary{display:flex;align-items:center;gap:12px;padding:12px 14px;list-style:none;cursor:pointer}
+.tacc .dot{width:8px;height:8px;border-radius:4px;background:var(--tint);flex:none}.tacc .w .dot{background:var(--or)}.tacc .w b{color:var(--ort)}
+.tacc summary span{flex:1;min-width:0;display:flex;flex-direction:column}.tacc summary b{font-weight:600;font-size:15px}.tacc summary small{font-size:13px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tacc .tb{padding:0 14px 14px 34px;font-size:14px;line-height:1.5}.tacc .tb ul{margin:0;padding-left:18px}
 .tsrc{margin:0;font-size:12px;color:var(--sec);line-height:1.5}.tsrc a{color:var(--sec)}
-.dtip{border-top:1px solid var(--sep);margin-top:14px;padding-top:12px;display:grid;gap:12px}
-.dtip h3{margin:0}.dtip ul{margin:0;padding-left:18px;line-height:1.5}
+.sh-body .tacc,.sh-body .psteps,.sh-body .pack,.sh-body .pfood{margin-left:0;margin-right:0}.sh-body .phd{margin-left:4px;margin-right:4px}
 .lnk{border:0;background:none;padding:0;font:inherit;color:var(--red);cursor:pointer}
 #syncbox .row .chip{border:0;font-family:inherit;cursor:pointer;margin-left:6px}
 .adm{margin:0 4px}.adm summary{color:var(--sec);font-size:14px;cursor:pointer;padding:8px 0;list-style:none}.adm summary::-webkit-details-marker{display:none}
@@ -854,20 +878,11 @@ marigot:{j:'Na pevnost Fort Louis vedou barevné schody nad nábřežím.',w:'Tr
 '3895':{j:'Asi 50 minut výstupu lesem, půl hodiny nahoře u kamene, pak koupání na Frigate Bay. Na pláž jdete rovnou z túry.',w:'Vstupy do vody na Frigate Bay bývají kamenité.',s:['obuv','voda','plavky','rucnik','boty','krem','usd','sacek'],e:'Po túře na Frigate Bay bary The Strip.',u:[['AAA','https://www.aaa.com/tripcanvas/attraction/frigate-bay-VA3693']]},
 '3047':{j:'Plavba trvá 3,5 hodiny. Co je v ceně (šnorchlování, nápoje), uvádí list ZFP.',w:'Na lodi máte být ve 12:00, na jídlo v Philipsburgu po výletu nezbude čas. Oběd až na lodi.',s:['plavky','rucnik','krem','klob','pouzdro','sacek','usd'],u:[]}
 };
-function tipRows(t,isEx){if(!t)return '';const sk=t.s||[];
-  return `<div class="tipc">${t.j?`<div class="tr"><b>${isEx?'Jak to proběhne':'Jak to tam chodí'}</b><p>${esc(t.j)}</p></div>`:''}${t.w?`<div class="tr tw"><b>Pozor</b><p>${esc(t.w)}</p></div>`:''}${sk.length||t.x?`<div class="tr"><b>Co s sebou</b><p>${esc(sk.map((k,i)=>{const v=PK[k];return i&&v[1]===v[1].toLowerCase()?v[0].toLowerCase()+v.slice(1):v}).join(', '))}${t.x?(sk.length?'. ':'')+esc(t.x):''}</p></div>`:''}${t.e?`<div class="tr"><b>Kde se najíst</b><p>${esc(t.e)}</p></div>`:''}${t.u&&t.u.length?`<p class="tsrc">Zdroje: ${t.u.map(u=>`<a href="${u[1]}" target="_blank" rel="noopener">${esc(u[0])}</a>`).join(' · ')}</p>`:''}</div>`}
+function tipRows(t,isEx){if(!t)return '';const sk=t.s||[];const cut=v=>v.length>70?v.slice(0,68).replace(/\s+\S*$/,'')+'…':v;
+  const row=(title,prev,body,w)=>`<details${w?' class="w"':''}><summary><i class="dot"></i><span><b>${title}</b><small>${esc(cut(prev))}</small></span>${CHV}</summary><div class="tb">${body}</div></details>`;
+  const items=sk.map(k=>PK[k]);
+  return `<div class="tacc">${t.j?row(isEx?'Jak to proběhne':'Jak to tam chodí',t.j,esc(t.j)):''}${t.w?row('Pozor',t.w,esc(t.w),1):''}${sk.length||t.x?row('Co s sebou',`${items.length} ${plural(items.length,'věc','věci','věcí')}: ${items.join(', ').toLowerCase()}`,`<ul>${items.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${t.x?`<p style="margin:6px 0 0">${esc(t.x)}</p>`:''}`):''}${t.e?row('Kde se najíst',t.e,esc(t.e)):''}${t.u&&t.u.length?`<details><summary><i class="dot" style="background:var(--sep)"></i><span><b>Zdroje (${t.u.length})</b></span>${CHV}</summary><div class="tb tsrc">${t.u.map(u=>`<a href="${u[1]}" target="_blank" rel="noopener">${esc(u[0])}</a>`).join(' · ')}</div></details>`:''}</div>`}
 function tipHTML(id){const t=TIP[id];return t?`<h2>Prakticky</h2>${tipRows(t,!!EX[id])}`:''}
-function dayTipHTML(st){const stopId=st.id,t=planType(stopId);const ex=(t==='zfp'||t==='mix')?chosenEx(stopId):[];const own=(t==='own'||t==='mix'||!st.ex.length)?ownPicks(stopId):[];
-  const items=[...ex.map(c=>[c,EX[c].t]),...bySt(own).map(i=>[i,SI[i][1]])].filter(([k])=>TIP[k]);if(!items.length)return '';
-  const keys=new Set();items.forEach(([k])=>(TIP[k].s||[]).forEach(x=>keys.add(x)));if(CUR[stopId])keys.add(CUR[stopId]);
-  const pack=Object.keys(PK).filter(k=>keys.has(k));const xs=items.map(([k])=>TIP[k].x).filter(Boolean);
-  const ws=items.filter(([k])=>TIP[k].w),js=items.filter(([k])=>TIP[k].j);const es=items.filter(([k])=>TIP[k].e);
-  return `<div class="dtip"><h3>Na tento den</h3>
-  ${js.length?`<div class="tr"><b>Jak to proběhne</b>${js.map(([k,n])=>`<p><span>${esc(n)}:</span> ${esc(TIP[k].j)}</p>`).join('')}</div>`:''}
-  <div class="tr"><b>Co s sebou</b><ul>${pack.map(k=>`<li>${esc(PK[k])}</li>`).join('')}${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  ${ws.length?`<div class="tr tw"><b>Pozor</b>${ws.map(([k,n])=>`<p><span>${esc(n)}:</span> ${esc(TIP[k].w)}</p>`).join('')}</div>`:''}
-  ${es.length?`<div class="tr"><b>Kde se najíst</b>${es.map(([k,n])=>`<p><span>${esc(n)}:</span> ${esc(TIP[k].e)}</p>`).join('')}</div>`:''}
-  <p class="tsrc">Podrobnosti a zdroje najdete v detailu každého místa a výletu.</p></div>`}
 
 function sightSheet(id){const s=SI[id];if(!s)return;const q=s[1]+', '+({'santo-domingo':'Santo Domingo, Dominican Republic',antigua:'Antigua',martinik:'Martinique',guadeloupe:'Guadeloupe','st-kitts':'Saint Kitts','st-maarten':'Sint Maarten'}[s[0]]||'');
   const exs=Object.entries(EX).filter(([c,e])=>e.sees.includes(id));
@@ -908,7 +923,7 @@ function deckSheet(no){const d=DECKS.find(x=>x[0]===no);if(!d)return;const z=d[4
   setTimeout(()=>drawShip($('#ship2'),no,true),20)}
 function portOpen(id){location.hash='#'+id}
 document.addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]');if(o){e.preventDefault();const [t,id]=o.dataset.open.split(':');if(t==='sight')sightSheet(id);else if(t==='ex')exSheet(id);else if(t==='food')foodSheet(id);else if(t==='pay')paySheet(id);else if(t==='deck')deckSheet(+id);else if(t==='plan')plannerSheet(id);else if(t==='menu')menuSheet(id);else if(t==='map')mapSheet();else if(t==='notif')notifSheet();else if(t==='src')srcSheet();else if(t==='imap')imapSheet(id);else if(t==='port'){closeSheet();portOpen(id)}return}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();const [t,id]=o.dataset.open.split(':');if(t==='sight')sightSheet(id);else if(t==='ex')exSheet(id);else if(t==='food')foodSheet(id);else if(t==='pay')paySheet(id);else if(t==='deck')deckSheet(+id);else if(t==='plan')plannerSheet(id);else if(t==='prog')progSheet(id);else if(t==='menu')menuSheet(id);else if(t==='map')mapSheet();else if(t==='notif')notifSheet();else if(t==='src')srcSheet();else if(t==='imap')imapSheet(id);else if(t==='port'){closeSheet();portOpen(id)}return}
   const pt=e.target.closest('[data-ptype]');if(pt){const [sid,ty]=pt.dataset.ptype.split(':');const o=ls.get('ptype',{});o[sid]=o[sid]===ty?'':ty;ls.set('ptype',o);refreshPlan(sid);return}
   const wn=e.target.closest('[data-want]');if(wn){const [sid,id]=wn.dataset.want.split(':');let l=ls.get('plan-'+sid,[]);const has=l.includes(id);l=has?l.filter(x=>x!==id):[...l,id];ls.set('plan-'+sid,l);
     if(!has){const pt=ls.get('ptype',{}),st=S.find(s=>s.id===sid),cur=pt[sid]||'';if(cur==='zfp'){pt[sid]='mix';ls.set('ptype',pt)}}
@@ -1144,7 +1159,7 @@ function renderHome(){const di=dayIdx(),fs=focusStop(),st=S.find(x=>x.id===fs),n
   renderBadge()}
 function tryGeo(){try{if(!navigator.permissions||!navigator.geolocation)return;navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state!=='granted')return;
   navigator.geolocation.getCurrentPosition(pos=>{const me=[pos.coords.latitude,pos.coords.longitude];let best=null,bd=60;S.forEach(s=>{if(!s.see.length||s.la==null)return;const d=hav(me,[s.la,s.lo]);if(d<bd){bd=d;best=s.id}});if(best&&best!==geoStop){geoStop=best;renderHome()}},()=>{},{maximumAge:6e5,timeout:8000})}).catch(()=>{})}catch(e){}}
-const NEWS=[['29. 11. 2026, 15:00','Prakticky: u každého místa a výletu ZFP je, jak to proběhne, co si vzít s sebou a kde se najíst, se zdroji. V Našem plánu zastávky se z vybraných výletů a míst složí seznam Na tento den.'],['29. 11. 2026, 11:50','Místa v sekci Co vidět mají v rohu číslo, stejné jako na mapě pod nimi.'],['29. 11. 2026, 11:40','Hlídání času: když zkombinujete výlet ZFP s vlastním programem, aplikace spočítá, jestli to stihnete a vrátíte se včas na loď.'],['29. 11. 2026, 11:20','U míst v sekci Co vidět je tlačítko + pro rychlé přidání do plánu. Přidaná místa jsou označená a plánovač je má předvybraná.'],['29. 11. 2026, 11:10','Menu je nahoře vedle zvonečku a spodní lišta je přes celou šířku s popisky.'],['29. 11. 2026, 11:00','Skupina může mít název. Zakladatel ho změní v Menu → Sdílení → Přejmenovat.'],['29. 11. 2026, 10:50','V Menu → Sdílení můžete poslat jen odkaz na aplikaci (bez přístupu do skupiny), nebo pozvat do skupiny.'],['29. 11. 2026, 10:30','Sdílení: v Menu založíte skupinu, pošlete kód parťákovi a po vašem schválení budete mít společný plán výletů a checklist.'],['29. 11. 2026, 00:40','Do checklistu můžete přidávat vlastní položky a zase je mazat.'],['29. 11. 2026, 00:30','V Menu přepnete světlý nebo tmavý vzhled. Moře na mapách je modřejší, aby ostrovy byly lépe vidět.'],['29. 11. 2026, 01:00','Nový vzhled aplikace: příběhy zastávek, dlaždice, plovoucí lišta, která se při scrollování schová, a živý odpočet do odletu, připlutí a odplutí. Nové upozornění se zvonečkem a připomenutí v Kalendáři.'],['28. 11. 2026, 23:00','Mapa míst u zastávky se po klepnutí otevře jako velká mapa se silnicemi a leteckým pohledem (potřebuje internet).'],['28. 11. 2026, 22:30','Fotky u 14 dalších míst a 4 jídel ze St Kitts a Sint Maarten.'],['28. 11. 2026, 20:00','Mapa trasy se po klepnutí zvětší, dá se přibližovat a ukazuje, kde bude loď ve 12:00 a 24:00. Nová ikona aplikace.'],['28. 11. 2026, večer','Hodnocení míst hvězdičkami (5 = musíte vidět). Náš plán u každé zastávky: výlet ZFP, vlastní objevování, nebo kombinace, se souhrnem v přehledu zastávek a na úvodní stránce.'],['28. 11. 2026','Nová úvodní stránka s nápady podle zastávky, tipy na lodi a nadcházejícími událostmi. Mapa trasy s polohou lodi a časy plavby. Mapa míst u každé zastávky a vzdálenosti od přístavu. Menu vpravo nahoře. Historie a zajímavosti u ostrovů a památek, 14 nových míst. Autentické fotky jídel.']];
+const NEWS=[['29. 11. 2026, 13:40','Náš plán u zastávky je po naplánování stručný přehled. Tlačítko Zobrazit náš program otevře průběh dne, batoh k odškrtnutí (sdílí se ve skupině) a tipy na jídlo. Sekce Prakticky v detailu místa je sbalená do řádků.'],['29. 11. 2026, 15:00','Prakticky: u každého místa a výletu ZFP je, jak to proběhne, co si vzít s sebou a kde se najíst, se zdroji. V Našem plánu zastávky se z vybraných výletů a míst složí seznam Na tento den.'],['29. 11. 2026, 11:50','Místa v sekci Co vidět mají v rohu číslo, stejné jako na mapě pod nimi.'],['29. 11. 2026, 11:40','Hlídání času: když zkombinujete výlet ZFP s vlastním programem, aplikace spočítá, jestli to stihnete a vrátíte se včas na loď.'],['29. 11. 2026, 11:20','U míst v sekci Co vidět je tlačítko + pro rychlé přidání do plánu. Přidaná místa jsou označená a plánovač je má předvybraná.'],['29. 11. 2026, 11:10','Menu je nahoře vedle zvonečku a spodní lišta je přes celou šířku s popisky.'],['29. 11. 2026, 11:00','Skupina může mít název. Zakladatel ho změní v Menu → Sdílení → Přejmenovat.'],['29. 11. 2026, 10:50','V Menu → Sdílení můžete poslat jen odkaz na aplikaci (bez přístupu do skupiny), nebo pozvat do skupiny.'],['29. 11. 2026, 10:30','Sdílení: v Menu založíte skupinu, pošlete kód parťákovi a po vašem schválení budete mít společný plán výletů a checklist.'],['29. 11. 2026, 00:40','Do checklistu můžete přidávat vlastní položky a zase je mazat.'],['29. 11. 2026, 00:30','V Menu přepnete světlý nebo tmavý vzhled. Moře na mapách je modřejší, aby ostrovy byly lépe vidět.'],['29. 11. 2026, 01:00','Nový vzhled aplikace: příběhy zastávek, dlaždice, plovoucí lišta, která se při scrollování schová, a živý odpočet do odletu, připlutí a odplutí. Nové upozornění se zvonečkem a připomenutí v Kalendáři.'],['28. 11. 2026, 23:00','Mapa míst u zastávky se po klepnutí otevře jako velká mapa se silnicemi a leteckým pohledem (potřebuje internet).'],['28. 11. 2026, 22:30','Fotky u 14 dalších míst a 4 jídel ze St Kitts a Sint Maarten.'],['28. 11. 2026, 20:00','Mapa trasy se po klepnutí zvětší, dá se přibližovat a ukazuje, kde bude loď ve 12:00 a 24:00. Nová ikona aplikace.'],['28. 11. 2026, večer','Hodnocení míst hvězdičkami (5 = musíte vidět). Náš plán u každé zastávky: výlet ZFP, vlastní objevování, nebo kombinace, se souhrnem v přehledu zastávek a na úvodní stránce.'],['28. 11. 2026','Nová úvodní stránka s nápady podle zastávky, tipy na lodi a nadcházejícími událostmi. Mapa trasy s polohou lodi a časy plavby. Mapa míst u každé zastávky a vzdálenosti od přístavu. Menu vpravo nahoře. Historie a zajímavosti u ostrovů a památek, 14 nových míst. Autentické fotky jídel.']];
 function menuSheet(){const nm=ls.get('name','Vítámvás');const n=new Date();
   openSheet(`<h1>Menu</h1>
   <h2>Vzhled</h2><div class="seg" role="group" aria-label="Vzhled" style="margin:0 0 4px">${[['auto','Podle telefonu'],['light','Světlý'],['dark','Tmavý']].map(x=>`<button type="button" data-th="${x[0]}" class="${ls.get('theme','auto')===x[0]?'on':''}" aria-pressed="${ls.get('theme','auto')===x[0]}">${x[1]}</button>`).join('')}</div>
@@ -1224,14 +1239,75 @@ function exCheck(stopId){const cfg=PST[stopId];if(!cfg||!cfg.dl)return null;cons
 function exCheckHTML(stopId){const r=exCheck(stopId);if(!r||!r.out.length)return '';
   return `<div class="${r.bad?'warn':'okbox'}">${r.bad?'<b>Časová kolize.</b> ':''}${r.out.map(esc).join(' ')}</div><label class="fl" style="margin-top:10px">Odjezd výletu ${r.c} (najdete v pokynech ZFP)<input type="time" data-exstart="${r.c}" value="${r.st||''}"></label>`}
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.exstart;if(!c)return;const o=ls.get('exstart',{});if(e.target.value)o[c]=e.target.value;else delete o[c];ls.set('exstart',o);const st=EX[c]&&EX[c].stop;if(st){refreshPlan(st);const po=$('#planout');if(po&&po.dataset.stop===st)po.dispatchEvent(new Event('replan'))}});
-function planCard(st){if(!PST[st.id])return '';const hasEx=st.ex.length>0,t=planType(st.id),ex=chosenEx(st.id),own=ownPicks(st.id);
+function planEditCard(st,has){const hasEx=st.ex.length>0,t=planType(st.id),ex=chosenEx(st.id),own=ownPicks(st.id);
   const opts=hasEx?['zfp','own','mix']:['own'];
-  return `<h2>Náš plán</h2><div class="card pcard" id="plancard">
+  return `${has?`<div class="hh"><h2>Náš plán</h2><button class="pedit" type="button" data-pedit="${st.id}">Hotovo</button></div>`:'<h2>Náš plán</h2>'}<div class="card pcard" id="plancard">
   ${hasEx?`<div class="seg" style="margin:0 0 12px">${opts.map(o=>`<button type="button" data-ptype="${st.id}:${o}" class="${t===o?'on':''}">${o==='own'?'Vlastní':PTN[o]}</button>`).join('')}</div>`:''}
   ${t?(hasEx?'':`<div class="ptag">${esc(PTN[t])}</div>`):`<p style="margin:0 0 8px;color:var(--sec)">Zatím nic nevybráno. ${hasEx?'Zvolte výlet ZFP, vlastní objevování, nebo kombinaci.':'Přidejte místa, která chcete vidět.'}</p>`}
   ${(t==='zfp'||t==='mix')?(ex.length?`<div class="group flat">${ex.map(c=>`<button class="row th" type="button" data-open="ex:${c}">${thumb(EX[c].ph,EX[c].t)}<span class="t"><b>${esc(EX[c].t)}</b><small>Výlet ${c}, ${EX[c].h}</small></span>${CHEV}</button>`).join('')}</div>`:`<p class="note" style="margin:6px 0">Výlet vyberete níže v sekci Výlety ZFP tlačítkem „Označit jako náš výběr“.</p>`):''}
   ${(t==='own'||t==='mix'||(!t&&!hasEx))?(own.length?`<div class="group flat">${bySt(own).map(i=>`<button class="row" type="button" data-open="sight:${i}"><span class="t"><b>${esc(SI[i][1])}</b><small>${stars(i)} ${esc(distTxt(i,1))}</small></span>${CHEV}</button>`).join('')}</div>`:`<p class="note" style="margin:6px 0">Místa přidáte v jejich detailu tlačítkem „Chci vidět“ nebo v plánovači.</p>`)+`<div class="btns" style="margin-bottom:0"><button class="btn${own.length?'':' tn'}" type="button" data-open="plan:${st.id}">${own.length?'Sestavit trasu a časy':'Vybrat místa v plánovači'}</button></div>`:''}
-  ${dayTipHTML(st)}${exCheckHTML(st.id)}</div>`}
+  ${exCheckHTML(st.id)}</div>`}
+/* ---------- náš program zastávky ---------- */
+const PEDIT=new Set();
+const CHV='<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function stepsOf(stopId){const cfg=PST[stopId],st=S.find(s=>s.id===stopId);if(!cfg||!st)return null;const t=planType(stopId);
+  const ex=(t==='zfp'||t==='mix')?chosenEx(stopId):[];const own=(t==='own'||t==='mix'||!st.ex.length)?ownPicks(stopId).filter(i=>!NOPLAN.includes(i)):[];
+  if(!ex.length&&!own.length)return null;
+  const t0=tmin(cfg.t0),dl=cfg.dl?tmin(cfg.dl):null,sd=stopId==='santo-domingo';
+  const ownS=[];let D=0;
+  if(own.length){const P=plan(stopId,own);D=P.end-t0;let L=null;P.out.forEach(o=>{if(o.leg){L=o.leg;return}if(o.node&&o.node.id){ownS.push({k:o.node.id,t:o.t,n:SI[o.node.id][1],sub:[o.stay?'asi '+hm(o.stay):'',L?(L.mode==='walk'?'pěšky '+L.min+' min':(L.mode==='uber'?'Uber ':'taxi ')+L.min+' min'):''].filter(Boolean).join(' · ')})}})}
+  let exS=null,exE=null,exStep=null;
+  if(ex.length){const c=ex[0],d=durMin(EX[c].h),v=(ls.get('exstart',{})||{})[c];if(v){exS=tmin(v);exE=exS+d}
+    exStep={k:c,ex:1,t:exS,n:'Výlet '+c+', '+EX[c].t,sub:EX[c].h+(exS==null?' · odjezd podle listu ZFP':' · návrat kolem '+tstr(exE))}}
+  const back=n=>({t:n,n:sd?'Zpět v hotelu':'Zpět v přístavu',sub:''});
+  const steps=[{t:t0,n:sd?'Odchod z hotelu':'Vylodění',sub:cfg.s[0]}];
+  if(exStep&&ownS.length&&exS!=null&&D>exS-t0){steps.push(exStep);ownS.forEach(o=>{o.t+=exE-t0});steps.push(...ownS,back(exE+D))}
+  else{steps.push(...ownS);if(ownS.length)steps.push(back(t0+D));if(exStep)steps.push(exStep)}
+  const ends=[];if(ownS.length)ends.push(steps.filter(x=>x.n.startsWith('Zpět')).pop().t);if(exStep){if(exE!=null)ends.push(exE);else ends.push(null)}
+  const end=ends.includes(null)?null:Math.max(...ends);
+  if(dl!=null)steps.push({t:dl,n:'Nejpozději na lodi',sub:/\d:\d/.test(st.dep)?'Odplutí '+st.dep:''});
+  const sum=end!=null?`${tstr(t0)} až ${tstr(end)}`:`Od ${tstr(t0)}, konec podle výletu ZFP`;
+  const sub=dl!=null?`na lodi nejpozději ${cfg.dl}${end!=null&&dl>=end?', rezerva '+hm(dl-end):''}`:'';
+  const items=[...ex.map(c=>[c,EX[c].t]),...own.map(i=>[i,SI[i][1]])];
+  return {steps,sum,sub,items,ex,own,t}}
+function packOf(stopId,items){const keys=new Set();items.forEach(([k])=>((TIP[k]||{}).s||[]).forEach(x=>keys.add(x)));if(CUR[stopId])keys.add(CUR[stopId]);return Object.keys(PK).filter(k=>keys.has(k))}
+function planCard(st){if(!PST[st.id])return '';const D=stepsOf(st.id);if(!D||PEDIT.has(st.id))return planEditCard(st,!!D);
+  const pk=packOf(st.id,D.items),nw=D.items.filter(([k])=>TIP[k]&&TIP[k].w).length,ne=D.items.filter(([k])=>TIP[k]&&TIP[k].e).length,chk=exCheck(st.id);
+  const what=[D.ex.length?'výlet ZFP '+D.ex.join(', '):'',D.own.length?`${D.own.length} ${plural(D.own.length,'místo','místa','míst')}`:''].filter(Boolean).join(' a ');
+  return `<div class="hh"><h2>Náš plán</h2><button class="pedit" type="button" data-pedit="${st.id}">Upravit</button></div><div class="card pcard" id="plancard">
+  <div class="pc1"><span class="ptg">${esc(PTN[D.t]||'Plán')}</span><span>${esc(what)}</span></div>
+  <div class="pct"><b>${esc(D.sum)}</b>${D.sub?`<small>${esc(D.sub)}</small>`:''}</div>
+  <div class="pcl">${D.steps.filter(x=>x.k).slice(0,5).map(x=>`<div><span>${x.t!=null?tstr(x.t):'?'}</span>${esc(x.n)}</div>`).join('')}</div>
+  ${chk&&chk.bad?`<div class="warn" style="margin:0 0 12px"><b>Časová kolize.</b> Podrobnosti v programu.</div>`:''}
+  <div class="pchips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>${pk.length} ${plural(pk.length,'věc','věci','věcí')} s sebou</span>${nw?`<span class="w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>${nw} ${plural(nw,'upozornění','upozornění','upozornění')}</span>`:''}${ne?`<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10"/></svg>${ne} ${plural(ne,'tip','tipy','tipů')} na jídlo</span>`:''}</div>
+  <div class="btns" style="margin:0"><button class="btn" type="button" data-open="prog:${st.id}">Zobrazit náš program</button></div></div>`}
+const PTABS=[['prubeh','Průběh'],['sebou','S sebou'],['jidlo','Jídlo']];
+function progSheet(stopId,tab){const st=S.find(s=>s.id===stopId);const D=stepsOf(stopId);if(!st||!D)return;tab=tab||'prubeh';
+  openSheet(`<div class="chips" style="margin-top:6px"><a class="chip t" href="#${stopId}" data-close>${esc(st.name)}, ${esc(st.date)}</a><span class="chip">${esc(PTN[D.t]||'')}</span></div><h1>Náš program</h1>
+  <p style="margin:4px 0 0;color:var(--sec);font-size:15px">${esc(D.sum)}${D.sub?', '+esc(D.sub):''}</p>
+  <div class="seg ptabs" role="tablist">${PTABS.map(([k,l])=>`<button type="button" role="tab" data-ptab="${stopId}:${k}" class="${tab===k?'on':''}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
+  <div id="progb" data-stop="${stopId}" data-tab="${tab}">${progBody(stopId,tab)}</div>`)}
+function progBody(stopId,tab){const D=stepsOf(stopId);if(!D)return '<p class="note">Program je prázdný.</p>';
+  const lab=(l,v)=>`<div><span class="pl">${l}</span>${esc(v)}</div>`;
+  if(tab==='sebou'){const pk=packOf(stopId,D.items),done=ls.get('pack',{}),g=ls.get('grp',null);
+    const why=k=>{const n=D.items.filter(([i])=>((TIP[i]||{}).s||[]).includes(k)).map(x=>x[1]);return n.length?n.join(', '):'platby na místě'};
+    const n=pk.filter(k=>done[stopId+'.'+k]).length,xs=D.items.map(([k])=>(TIP[k]||{}).x).filter(Boolean);
+    return `<div class="phd"><b>Batoh na ${esc((S.find(s=>s.id===stopId)||{}).date||'')}</b><span id="packn">${n} z ${pk.length} sbaleno</span></div>
+    <div class="pack">${pk.map(k=>{const on=!!done[stopId+'.'+k];return `<label class="${on?'on':''}"><input type="checkbox" data-pack="${stopId}.${k}"${on?' checked':''}><span><b>${esc(PK[k])}</b><small>${esc(why(k))}</small></span></label>`}).join('')}</div>
+    ${xs.length?`<div class="pfood" style="margin-top:10px">${xs.map(x=>`<p style="margin:0">${esc(x)}</p>`).join('')}</div>`:''}
+    <p class="note">${g?'Odškrtnutí se sdílí ve vaší skupině, oba vidíte, co je sbalené.':'Odškrtnutí si aplikace pamatuje v tomto telefonu.'} Seznam vzniká z vybraného výletu a míst.</p>`}
+  if(tab==='jidlo'){const es=D.steps.filter(x=>x.k&&TIP[x.k]&&TIP[x.k].e);
+    return es.length?es.map(x=>`<div class="pfood"><small>${x.t!=null?tstr(x.t)+' · ':''}${esc(x.n)}</small><p>${esc(TIP[x.k].e)}</p></div>`).join('')+'<p class="note">Ceny a otevírací doby se mění, ověřte je blíž k cestě.</p>':'<p class="note">K vybraným místům zatím nemám tipy na jídlo.</p>'}
+  return `<div class="psteps">${D.steps.map(x=>{const T=x.k?TIP[x.k]:null;
+    const head=`<span class="pt">${x.t!=null?tstr(x.t):'?'}</span><span class="pn"><b>${esc(x.n)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}${T&&T.w?'<em>Pozor</em>':''}</span>`;
+    if(!x.k)return `<div class="pstep plain">${head}</div>`;
+    return `<details class="pstep"><summary>${head}${CHV}</summary><div class="pbody">${T&&T.j?lab(x.ex?'Jak to proběhne':'Jak to tam chodí',T.j):''}${T&&T.w?`<div class="pw"><span class="pl">Pozor</span>${esc(T.w)}</div>`:''}${T&&T.e?lab('Kde se najíst',T.e):''}<button class="lnk2" type="button" data-open="${x.ex?'ex':'sight'}:${x.k}">Celý detail a zdroje</button></div></details>`}).join('')}</div>
+  <div style="margin-top:12px">${exCheckHTML(stopId)}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ptab]');if(b){const [sid,tab]=b.dataset.ptab.split(':');document.querySelectorAll('[data-ptab]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});const pb=$('#progb');if(pb){pb.dataset.tab=tab;pb.innerHTML=progBody(sid,tab)}return}
+  const p=e.target.closest('[data-pedit]');if(p){const sid=p.dataset.pedit;PEDIT.has(sid)?PEDIT.delete(sid):PEDIT.add(sid);refreshPlan(sid)}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pack;if(k){const o=ls.get('pack',{});if(e.target.checked)o[k]=true;else delete o[k];ls.set('pack',o);e.target.closest('label').classList.toggle('on',e.target.checked);const pb=$('#progb');if(pb){const sid=pb.dataset.stop,D=stepsOf(sid),pk=D?packOf(sid,D.items):[];const n=pk.filter(x=>o[sid+'.'+x]).length;const el=$('#packn');if(el)el.textContent=`${n} z ${pk.length} sbaleno`}return}
+  if(e.target.dataset&&e.target.dataset.exstart){const pb=$('#progb');if(pb)setTimeout(()=>{pb.innerHTML=progBody(pb.dataset.stop,pb.dataset.tab)},0)}});
+
 function refreshPlan(stopId){const pc=$('#plancard');if(pc&&location.hash.slice(1)===stopId){const st=S.find(s=>s.id===stopId);const tmp=document.createElement('div');tmp.innerHTML=planCard(st);pc.previousElementSibling.remove();pc.replaceWith(...tmp.childNodes)}renderStopsList();renderHome()}
 function renderStopsList(){$('#stops').innerHTML=S.map(s=>{const ps=planSum(s.id),ty=planType(s.id);return `<a class="scard" href="#${s.id}">${thumb(s.hero,s.name,'')}<div class="ov"><small>${esc(s.date)}${/\d:\d/.test(s.arr)?' · '+esc(s.arr)+(/\d:\d/.test(s.dep)?'–'+esc(s.dep):''):''}</small><b>${esc(s.name)}</b>${ps?`<span class="pchip ${ty}">${esc(ps)}</span>`:''}${(exCheck(s.id)||{}).bad?'<span class="pchip own" style="background:#fff3e0;color:#b35900;margin-left:6px">časová kolize</span>':''}</div></a>`}).join('')}
 let LFp=null;
@@ -1275,7 +1351,7 @@ function renderStop(id){const st=S.find(x=>x.id===id);if(!st)return false;
   ${sec('Výlety ZFP',st.ex.length&&`<div class="group">${st.ex.map(c=>{const e=EX[c];return `<button class="row th" type="button" data-open="ex:${c}">${thumb(e.ph,e.t)}<span class="t"><b>${esc(e.t)}</b><small>${c}, ${e.h}, ${e.p.toLocaleString('cs-CZ')} Kč</small><span style="display:block">${capHTML(c)}</span></span>${CHEV}</button>`}).join('')}</div>`)}
   ${sec('Co vidět',st.see.length&&`<div class="hs">${(()=>{const mo=PST[st.id]?mapOrd(st):[];return bySt(st.see).map(i=>`<div class="hcw"><button class="hcard" type="button" data-open="sight:${i}">${mo.includes(i)?`<span class="mno" aria-label="Na mapě číslo ${mo.indexOf(i)+1}">${mo.indexOf(i)+1}</span>`:''}${thumb(sph(i),SI[i][1],'')}<div><h3>${esc(SI[i][1])}</h3>${stars(i)}<small>${esc(distTxt(i,1)||SI[i][5])}</small></div></button>${PST[st.id]&&!NOPLAN.includes(i)?addBtn(st.id,i):''}</div>`).join('')})()}</div>`)}
   ${nearMap(st)}
-  ${PST[st.id]?`<div class="pad btns" style="margin-top:14px"><button class="btn" type="button" data-open="plan:${st.id}">Naplánovat vlastní program</button></div>`:''}
+  ${PST[st.id]?`<div class="pad btns" style="margin-top:14px">${stepsOf(st.id)?`<button class="btn" type="button" data-open="prog:${st.id}">Zobrazit náš program</button>`:`<button class="btn" type="button" data-open="plan:${st.id}">Naplánovat vlastní program</button>`}</div>`:''}
   ${ISLE[st.id]?`<h2>${st.id==='santo-domingo'?'Historie města':'Historie ostrova'}</h2><div class="txt"><p style="margin:0">${esc(ISLE[st.id][0])}</p></div><h2>Zajímavosti</h2><div class="txt"><ul>${ISLE[st.id][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   ${sec('Co ochutnat',st.food.length&&`<div class="tiles">${st.food.map(f=>`<button class="tile" type="button" data-open="food:${f}">${thumb(fph(f),FOOD[f][0],'')}<span>${esc(FOOD[f][0])}</span></button>`).join('')}</div>`)}
   ${sec('Doprava',st.tr.length&&`<div class="txt"><ul>${st.tr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`)}
@@ -1343,7 +1419,7 @@ window.makeICS=makeICS;
 /* ---------- sdílení (sync) ---------- */
 const SYNC_URL='https://grand-concha-7c528c.netlify.app/api/sync';
 const rawSet=ls.set.bind(ls);
-const isSK=k=>k==='exstart'||k==='ptype'||k==='my'||k==='chk'||k==='chkc'||k.startsWith('plan-');
+const isSK=k=>k==='pack'||k==='exstart'||k==='ptype'||k==='my'||k==='chk'||k==='chkc'||k.startsWith('plan-');
 function flatOf(k,v){const o={};
   if(k==='chkc')(v||[]).forEach(c=>{o['chkc|'+c[0]]=String(c[1]).slice(0,200)});
   else if(k.startsWith('plan-'))(v||[]).forEach(x=>{o['plan|'+k.slice(5)+'|'+x]=true});
@@ -1355,12 +1431,12 @@ ls.set=function(k,v){const old=isSK(k)?ls.get(k,null):null;rawSet(k,v);
   const a=flatOf(k,old),b=flatOf(k,v),sf=ls.get('sf',{}),q=ls.get('sq',{}),t=Date.now();let ch=false;
   new Set([...Object.keys(a),...Object.keys(b)]).forEach(x=>{const nv=x in b?b[x]:null,ov=x in a?a[x]:null;if(nv!==ov){sf[x]={v:nv,t};q[x]={v:nv,t};ch=true}});
   if(ch){rawSet('sf',sf);rawSet('sq',q);clearTimeout(sTimer);sTimer=setTimeout(doSync,1500)}};
-function seedAll(){const sf={},t=Date.now();const ks=['exstart','ptype','my','chk','chkc',...S.map(s=>'plan-'+s.id)];
+function seedAll(){const sf={},t=Date.now();const ks=['pack','exstart','ptype','my','chk','chkc',...S.map(s=>'plan-'+s.id)];
   ks.forEach(k=>Object.entries(flatOf(k,ls.get(k,null))).forEach(([x,v])=>{sf[x]={v,t}}));rawSet('sf',sf);rawSet('sq',JSON.parse(JSON.stringify(sf)))}
-function applyFlat(){const f=ls.get('sf',{}),es={},chk={},my={},pt={},pl={},cc=[];
+function applyFlat(){const f=ls.get('sf',{}),es={},chk={},my={},pt={},pl={},cc=[],pk={};
   for(const [k,e] of Object.entries(f)){if(e.v===null||e.v===undefined)continue;const p=k.split('|');
-    if(p[0]==='exstart')(es[p[1]]=e.v);else if(p[0]==='chk')chk[p[1]]=true;else if(p[0]==='my')my[p[1]]=true;else if(p[0]==='ptype')pt[p[1]]=e.v;else if(p[0]==='plan')(pl[p[1]]=pl[p[1]]||[]).push(p[2]);else if(p[0]==='chkc')cc.push([p[1],e.v])}
-  rawSet('exstart',es);rawSet('chk',chk);rawSet('my',my);rawSet('ptype',pt);rawSet('chkc',cc.sort((a,b)=>a[0]<b[0]?-1:1));S.forEach(s=>rawSet('plan-'+s.id,pl[s.id]||[]))}
+    if(p[0]==='exstart')(es[p[1]]=e.v);else if(p[0]==='chk')chk[p[1]]=true;else if(p[0]==='my')my[p[1]]=true;else if(p[0]==='ptype')pt[p[1]]=e.v;else if(p[0]==='plan')(pl[p[1]]=pl[p[1]]||[]).push(p[2]);else if(p[0]==='chkc')cc.push([p[1],e.v]);else if(p[0]==='pack')pk[p[1]]=true}
+  rawSet('pack',pk);rawSet('exstart',es);rawSet('chk',chk);rawSet('my',my);rawSet('ptype',pt);rawSet('chkc',cc.sort((a,b)=>a[0]<b[0]?-1:1));S.forEach(s=>rawSet('plan-'+s.id,pl[s.id]||[]))}
 function devId(){let d=ls.get('dev',null);if(!d){const r=n=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');d={id:r(16),key:r(24)};rawSet('dev',d)}return d}
 async function api(body){const d=devId();const r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,id:d.id,key:d.key})});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,code:r.status,j}}
 let syncing=false,syncErr='';
@@ -1377,7 +1453,7 @@ async function doSync(){const g=ls.get('grp',null);if(!g||syncing||!navigator.on
     if(ch){applyFlat();rerenderSynced()}refreshSync()}
   catch(e){syncErr='Bez spojení. Změny odešlu, až bude internet.';refreshSync()}
   finally{syncing=false}}
-function rerenderSynced(){try{renderHome();renderStopsList();if($('#check'))renderCheck();const h=(location.hash||'').slice(1);if(S.some(s=>s.id===h)&&typeof refreshPlan==='function')refreshPlan(h)}catch(e){}}
+function rerenderSynced(){try{renderHome();renderStopsList();if($('#check'))renderCheck();const h=(location.hash||'').slice(1);if(S.some(s=>s.id===h)&&typeof refreshPlan==='function')refreshPlan(h);const pb=$('#progb');if(pb)pb.innerHTML=progBody(pb.dataset.stop,pb.dataset.tab)}catch(e){}}
 const APP_URL='https://honza32ify.github.io/karibik2027/';
 const appBox=()=>`<div class="card" style="margin:0 0 12px"><b style="display:block;font-size:17px">Poslat aplikaci</b><p style="margin:4px 0 0;color:var(--sec);font-size:15px">Jen odkaz ke stažení. Příjemce dostane čistou aplikaci a do vaší skupiny se tím nedostane.</p><div class="btns" style="margin:10px 0 0"><button class="btn tn" type="button" data-sync="app">Poslat odkaz na aplikaci</button></div></div>`;
 function syncHTML(){return appBox()+syncHTML2()}
