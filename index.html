@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karibik 2027</title>
+<meta name="description" content="Průvodce plavbou Costa Favolosa 17.–26. ledna 2027: zastávky, výlety, plán a checklist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karibik 2027">
+<meta property="og:title" content="Karibik 2027">
+<meta property="og:description" content="Průvodce plavbou Costa Favolosa 17.–26. ledna 2027: zastávky, výlety, plán a checklist.">
+<meta property="og:url" content="https://honza32ify.github.io/karibik2027/">
+<meta property="og:image" content="https://honza32ify.github.io/karibik2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1247,10 +1258,10 @@ function syncHTML2(){const g=ls.get('grp',null),nm=esc(ls.get('gname',''));
     ${own?'':'<p style="margin:10px 4px 0;color:var(--sec);font-size:13px">Koho pozvete, toho musí schválit zakladatel skupiny.</p>'}<div class="btns" style="margin:12px 0 0"><button class="btn" type="button" data-sync="invite">Pozvat do naší skupiny</button><button class="btn tn" type="button" data-sync="copy">Zkopírovat kód</button></div>
     <p style="margin:8px 4px 0;color:var(--sec);font-size:13px">${syncErr?esc(syncErr):g.last?'Synchronizováno '+new Date(g.last).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'Synchronizuji…'} · <button type="button" class="lnk" data-sync="leave">Opustit skupinu</button></p>`}
 function refreshSync(){const el=$('#syncbox');if(el)el.innerHTML=syncHTML();renderBadge()}
-const inviteText=g=>`Připoj se k naší skupině v aplikaci Karibik 2027. Otevři aplikaci, dej Menu → Sdílení → „Máte kód“, vlož celou tuhle zprávu a počkej na schválení.\n\nKód: ${g.gid}\n\nAplikaci zatím nemáš? Otevři v Safari ${APP_URL} a dej Sdílet → Přidat na plochu.`;
-const appText=`Aplikace Karibik 2027 na plavbu s Costa Favolosa: ${APP_URL}\n\nNa iPhonu odkaz otevři v Safari a dej Sdílet → Přidat na plochu.`;
+const inviteMsg=g=>`Připoj se k naší skupině v aplikaci Karibik 2027. Otevři aplikaci, dej Menu → Sdílení → „Máte kód“, vlož celou tuhle zprávu a počkej na schválení.\n\nKód: ${g.gid}\n\nAplikaci zatím nemáš? Otevři odkaz v Safari a dej Sdílet → Přidat na plochu.`,inviteText=g=>`${inviteMsg(g)}\n${APP_URL}`;
+const appMsg='Aplikace Karibik 2027 na naši plavbu. Na iPhonu odkaz otevři v Safari a dej Sdílet → Přidat na plochu.',appText=`${appMsg}\n${APP_URL}`;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync]');if(!b)return;e.preventDefault();const [a,tg]=b.dataset.sync.split(':'),g=ls.get('grp',null);
-  if(a==='app'){try{if(navigator.share)await navigator.share({title:'Karibik 2027',text:appText});else{await navigator.clipboard.writeText(appText);syncErr='Odkaz je zkopírovaný, vložte ho do zprávy.';refreshSync()}}catch(x){}return}
+  if(a==='app'){try{if(navigator.share)await navigator.share({title:'Karibik 2027',text:appMsg,url:APP_URL});else{await navigator.clipboard.writeText(appText);syncErr='Odkaz je zkopírovaný, vložte ho do zprávy.';refreshSync()}}catch(x){}return}
   if(!navigator.onLine&&a!=='copy'&&a!=='invite'&&a!=='gnedit'){syncErr='Pro tuhle akci je potřeba internet.';refreshSync();return}
   b.disabled=true;
   try{
@@ -1258,7 +1269,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync
     if(a==='create'){const r=await api({op:'create',name:n,gname:(($('#ggn')||{}).value||'').trim()});if(!r.ok){syncErr='Skupinu se nepodařilo založit, zkuste to znovu.';refreshSync();return}rawSet('grp',{gid:r.j.gid,gname:r.j.gname,status:'member',role:'owner',members:r.j.members,pending:[]});seedAll();syncErr='';await doSync()}
     else{const m=(($('#gcode')||{}).value||'').match(/[A-Za-z0-9_-]{22}/g);if(!m){syncErr='V textu nevidím platný kód (22 znaků).';refreshSync();return}const gid=m[m.length-1];const r=await api({op:'join',gid,name:n});if(!r.ok){syncErr=r.code===404?'Skupina s tímto kódem neexistuje.':'Připojení se nepovedlo, zkuste to znovu.';refreshSync();return}syncErr='';rawSet('grp',{gid,status:'pending'});refreshSync()}}
   else if(a==='approve'||a==='deny'||a==='remove'){const r=await api({op:a,gid:g.gid,target:tg});if(r.ok)rawSet('grp',{...g,members:r.j.members,pending:r.j.pending});refreshSync()}
-  else if(a==='invite'){const tx=inviteText(g);if(navigator.share){try{await navigator.share({text:tx})}catch(x){}}else{try{await navigator.clipboard.writeText(tx);syncErr='Pozvánka je zkopírovaná, vložte ji do zprávy.'}catch(x){}}refreshSync()}
+  else if(a==='invite'){const tx=inviteText(g);if(navigator.share){try{await navigator.share({title:'Karibik 2027',text:inviteMsg(g),url:APP_URL})}catch(x){}}else{try{await navigator.clipboard.writeText(tx);syncErr='Pozvánka je zkopírovaná, vložte ji do zprávy.'}catch(x){}}refreshSync()}
   else if(a==='gnedit'){const r=$('#gnrow');if(r){r.hidden=!r.hidden;if(!r.hidden)$('#gnnew').focus()}}
   else if(a==='gnsave'){const v=(($('#gnnew')||{}).value||'').trim();if(!v)return;const r=await api({op:'gname',gid:g.gid,gname:v});if(r.ok){rawSet('grp',{...g,gname:r.j.gname,members:r.j.members,pending:r.j.pending});syncErr=''}else syncErr='Název se nepodařilo uložit.';refreshSync()}
   else if(a==='copy'){try{await navigator.clipboard.writeText(g.gid);b.textContent='Kód zkopírován'}catch(x){b.textContent=g.gid}}
