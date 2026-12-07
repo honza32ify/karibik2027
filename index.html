@@ -460,8 +460,12 @@ body:not(.vylv) .vyfab{display:none}
 .vyrl{margin-top:10px}.vyrn{font-size:13px;color:var(--sec);margin:6px 4px 0}.vyrn b{color:var(--ink)}
 .vywarn{background:var(--orbg);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
 .vy2c{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.fl select{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);padding:11px 12px;border-radius:12px;border:0;background:var(--fill);-webkit-appearance:none;appearance:none}
-.fl input[type=date]{min-height:44px}
+.fl select,.fl input[type=date]{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);height:46px;min-height:46px;line-height:normal;padding:0 12px;border-radius:12px;border:0;background-color:var(--fill);-webkit-appearance:none;appearance:none;text-align:left}
+.fl select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;text-overflow:ellipsis;white-space:nowrap}
+.fl input[type=date]{display:flex;align-items:center}
+.fl input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.fl input[type=date]::-webkit-datetime-edit{padding:0}
+.fl input[type=date]::-webkit-calendar-picker-indicator{opacity:.55;margin-left:4px}
 .vycat{margin-top:12px}.vycat .chip{border:0;cursor:pointer;font-family:inherit;min-height:34px;color:var(--ink)}.vycat .chip.t{color:var(--tint)}
 .vypk{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}.vypk::-webkit-scrollbar{display:none}
 .vypk button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--sec);cursor:pointer;width:62px;padding:4px 0;border-radius:12px}
