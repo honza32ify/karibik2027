@@ -423,6 +423,19 @@ tr:last-child td{border-bottom:0}
 #v-vyl>.lt:first-child{padding-top:calc(14px + env(safe-area-inset-top,0px));min-height:calc(58px + env(safe-area-inset-top,0px))}
 .view>.hd.hd2:first-child{padding:calc(10px + env(safe-area-inset-top,0px)) 170px 8px 20px;min-height:calc(54px + env(safe-area-inset-top,0px));align-items:center}
 .hd2 h1{font-size:27px;line-height:1.1}.hd2 small{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;margin-top:3px;white-space:nowrap}
+.hero2{position:relative;overflow:hidden;border-radius:0 0 28px 28px;background:#0b4f5e;color:#fff}
+.hero2>.h2img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero2>.h2m{position:absolute;inset:0;background:#0e6f83;mix-blend-mode:multiply;opacity:.85}
+.hero2>.h2g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,52,66,.82) 0%,rgba(8,84,102,.5) 40%,rgba(8,84,102,.45) 62%,rgba(5,52,66,.85) 100%),linear-gradient(90deg,rgba(5,52,66,.6) 0%,rgba(5,52,66,0) 65%)}
+.hero2>.h2in{position:relative}
+.hero2 .hd.hd2{padding:calc(10px + env(safe-area-inset-top,0px)) 170px 8px 20px;min-height:calc(54px + env(safe-area-inset-top,0px));align-items:center}
+.hero2 .hd2 h1{color:#fff;font-style:italic}#hdate[hidden]{display:none}
+.hero2 .sto b{color:#fff}.hero2 .sto small{color:rgba(255,255,255,.75)}
+.hero2 .sto .rg{background:#fff}.hero2 .sto.past .rg{background:rgba(255,255,255,.35)}.hero2 .sto img,.hero2 .sto .ph0{border-color:#0b4f5e}
+.cd2{padding:20px 36px 26px;color:#fff}.cd2 img{display:none}.cd2>div{display:flex;flex-direction:column;gap:4px}
+.cd2 small{font-size:14px;font-weight:600;opacity:.9}.cd2 b{font-size:50px;font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cd2 b.tk{font-size:42px}.cd2 span{font-size:15px;opacity:.95}
+.hero2+.bento{margin-top:12px}
+body.herotop .topb .bell{background:rgba(255,255,255,.18);box-shadow:none;border:.5px solid rgba(255,255,255,.35);color:#fff}
 /* výdaje */
 .vyav{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;color:#fff;font-weight:700;object-fit:cover;line-height:1}
 .vystk{display:flex;flex:none}.vystk .vyav{box-shadow:0 0 0 2px var(--card)}.vystk .vyav+.vyav{margin-left:-9px}
@@ -501,10 +514,12 @@ body:not(.vylv) .vyfab{display:none}
 <div class="app" id="app">
 
 <section class="view" id="v-dnes">
-  <div class="hd hd2"><div><h1>Karibik 2027</h1><small id="hdate"></small></div></div>
+  <div class="hero2" id="hero2"><img class="h2img" src="img/ship-1.jpg" alt=""><div class="h2m"></div><div class="h2g"></div><div class="h2in">
+  <div class="hd hd2"><div><h1>Karibik 2027</h1><small id="hdate" hidden></small></div></div>
   <div class="stories" id="stories"></div>
+  <div class="cd2" id="today"></div>
+  </div></div>
   <div class="bento">
-    <div class="cd s2" id="today"></div>
     <button class="mini" type="button" id="dlt" data-open="menu:all"></button>
     <button class="mini" type="button" data-open="menu:check"><span class="icb"><svg viewBox="0 0 24 24"><path d="M3 7l2 2 4-4M3 17l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><span class="t"><b>Checklist</b><small id="chkstat"></small></span></button>
     <div class="rmap s2"><div class="rh"><span><b>Trasa plavby</b><small>1 257 nm, asi 2 330 km</small></span><button class="zb" type="button" data-open="map:1"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Zvětšit</button></div><div class="route" id="route" role="button" tabindex="0" data-open="map:1" aria-label="Otevřít mapu trasy"></div><div class="rinfo" id="routeinfo"></div></div>
@@ -1542,7 +1557,8 @@ async function loadSignups(){const st=$('#livestate');
 
 /* router */
 /* ---------- dock + notifications + calendar ---------- */
-{let ly=scrollY;addEventListener('scroll',()=>{if(document.body.classList.contains('lock'))return;const y=scrollY,d=y-ly;if(Math.abs(d)<8)return;$('#dock').classList.toggle('hide',d>0&&y>80);ly=y},{passive:true})}
+function heroTop(){const h=$('#hero2'),on=$('#v-dnes').classList.contains('on')&&h&&scrollY<h.offsetHeight-64;document.body.classList.toggle('herotop',!!on)}
+{let ly=scrollY;addEventListener('scroll',()=>{if(document.body.classList.contains('lock'))return;heroTop();const y=scrollY,d=y-ly;if(Math.abs(d)<8)return;$('#dock').classList.toggle('hide',d>0&&y>80);ly=y},{passive:true})}
 const STK={'santo-domingo':'sd',antigua:'ag',martinik:'mq',guadeloupe:'gp','st-kitts':'kn','st-maarten':'sx'};
 function alerts(){const n=new Date();return events().filter(e=>e.d>n&&e.d-n<10*864e5)}
 function unseenNews(){const s=ls.get('nseen','');if(!s)return 1;const i=NEWS.findIndex(x=>x[0]===s);return i<0?1:i}
@@ -2035,7 +2051,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vy]');if(!
 
 const VIEWS=['dnes','itinerar','zastavky','lod','info','vydaje'];
 function go(){let h=(location.hash||'#dnes').slice(1),v=h;if(h.startsWith('vy/'))v=vyLedger(h.slice(3))?'vyl':'vydaje';else if(!VIEWS.includes(h))v=renderStop(h)?'stop':'dnes';
-  if(v==='vydaje')vyRender();vyTop();document.body.classList.toggle('vylv',v==='vyl');
+  if(v==='vydaje')vyRender();vyTop();setTimeout(heroTop,0);document.body.classList.toggle('vylv',v==='vyl');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===(v==='stop'?'zastavky':v==='vyl'?'vydaje':v)));
   document.body.classList.toggle('stop',v==='stop');
