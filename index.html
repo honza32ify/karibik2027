@@ -423,6 +423,8 @@ body.scr .topbar{opacity:1}
 .topb .bell .vyav{width:40px!important;height:40px!important}
 .view>.hd:first-child,.view>.lt.hdr:first-child{padding-top:calc(66px + env(safe-area-inset-top,0px))}
 #v-vyl>.lt:first-child{padding-top:calc(14px + env(safe-area-inset-top,0px));min-height:calc(58px + env(safe-area-inset-top,0px))}
+.view>.hd.hd2:first-child{padding:calc(10px + env(safe-area-inset-top,0px)) 170px 8px 20px;min-height:calc(54px + env(safe-area-inset-top,0px));align-items:center}
+.hd2 h1{font-size:27px;line-height:1.1}.hd2 small{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;margin-top:3px;white-space:nowrap}
 /* výdaje */
 .vyav{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;color:#fff;font-weight:700;object-fit:cover;line-height:1}
 .vystk{display:flex;flex:none}.vystk .vyav{box-shadow:0 0 0 2px var(--card)}.vystk .vyav+.vyav{margin-left:-9px}
@@ -501,7 +503,7 @@ body:not(.vylv) .vyfab{display:none}
 <div class="app" id="app">
 
 <section class="view" id="v-dnes">
-  <div class="hd"><div><small id="hdate"></small><h1>Karibik 2027</h1></div></div>
+  <div class="hd hd2"><div><h1>Karibik 2027</h1><small id="hdate"></small></div></div>
   <div class="stories" id="stories"></div>
   <div class="bento">
     <div class="cd s2" id="today"></div>
@@ -1263,7 +1265,7 @@ const TIPS=[
 const SSH={'santo-domingo':'S. Domingo',more:'Na moři',antigua:'Antigua',martinik:'Martinik',guadeloupe:'Guadeloupe','st-kitts':'St Kitts','st-maarten':'St Maarten'};
 const MON=['LED','ÚNO','BŘE','DUB','KVĚ','ČVN','ČVC','SRP','ZÁŘ','ŘÍJ','LIS','PRO'];
 function renderHome(){const di=dayIdx(),fs=focusStop(),st=S.find(x=>x.id===fs),n=new Date();
-  $('#hdate').textContent=n.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'});
+  {const ds=n.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'});let x='';if(n<tripStart){const d=Math.ceil((new Date(tripStart).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);x=d<=0?'odlet dnes':'odlet za '+d+' '+(d===1?'den':d<5?'dny':'dní')}else if(n<=tripEnd)x='den '+Math.min(10,di+1)+' z 10';$('#hdate').textContent=ds+(x?' · '+x:'')}
   $('#stories').innerHTML=S.filter(s=>SSH[s.id]).map((s,i)=>{const dIx=DAYS.findIndex(d=>d[3]===s.id),last=DAYS.map(d=>d[3]).lastIndexOf(s.id),cls=di>last&&di<=9?'past':(di>=dIx&&di<=last?'now':'');const dt=s.id==='santo-domingo'?'17. 1.':s.date.split(' ').slice(1).join(' ');return `<a class="sto ${cls}" href="#${s.id}"><span class="rg">${thumb(s.hero,s.name,'')}</span><b>${esc(SSH[s.id])}</b><small>${esc(dt)}</small></a>`}).join('');
   const ev=events().filter(e=>e.d>n),nx=ev[0];
   $('#dlt').innerHTML=nx?`<span class="calb"><i>${MON[nx.d.getMonth()]}</i><em>${nx.d.getDate()}</em></span><span class="t"><b>${esc(nx.sh||(nx.t==='Odplutí'&&STK[nx.stop]?'Odplutí '+FROM[STK[nx.stop]]:nx.t))}</b><small class="o">${esc(relDay(nx.d))}</small></span>`:`<span class="icb"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="t"><b>Termíny</b><small>vše hotovo</small></span>`;
