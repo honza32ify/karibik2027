@@ -3,7 +3,7 @@ import {icon} from './icons.js';
 /* 2D plánek jedné paluby na plátně. Na výšku je příď nahoře jako v aplikaci Costa, na šířku vpravo. */
 export function createPlan(el,cb){
 const cv=document.createElement('canvas'),g=cv.getContext('2d');cv.setAttribute('role','img');el.append(cv);
-let W=1,H=1,R=1,s=2,cx=0,cy=0,up=true,d=5,sel=null,ven=null,rt=null,night=false,on=false,raf=0,an=null;
+let W=1,H=1,R=1,s=2,cx=0,cy=0,up=true,d=5,sel=null,ven=null,wide=false,rt=null,night=false,on=false,raf=0,an=null;
 const FN='-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif',still=matchMedia('(prefers-reduced-motion:reduce)');
 // x podél lodi, z na šířku; cx, cz je místo uprostřed volné plochy
 const X=(x,z)=>up?W/2+(z-cy)*s:W/2+(x-cx)*s,Y=(x,z)=>up?H/2-(x-cx)*s:H/2+(z-cy)*s;
@@ -31,7 +31,7 @@ function draw(){raf=0;if(!on)return;const C=night?NITE:DAY;g.setTransform(R,0,0,
  g.lineWidth=1;for(const n of low)for(const pr of PLATE[n]){both(pr);g.fillStyle=C.sil;g.fill();if(n>5){g.strokeStyle=C.silt;g.stroke()}}
  // popis volných konců, ať je jasné, že na tuhle palubu nepatří
  {const a=Math.min(...PLATE[d].flat().map(p=>p[0])),b=Math.max(...PLATE[d].flat().map(p=>p[0]));g.font=`600 12px ${FN}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=C.mut;const w=g.measureText('Nižší paluby').width+10;
-  for(const[m,l,h]of[[(b+130)/2,130-b,22],[(a-142)/2,a+142,30]]){const L=up?h*s:l*s,T=up?l*s:h*s;if(l>9&&L>w&&T>22)g.fillText('Nižší paluby',X(m,0),Y(m,0))}}
+  for(const[m,l,h]of[[(b+130)/2,130-b,22],[(a-142)/2,a+142,30]]){const L=up?h*s:l*s,T=up?l*s:h*s;const tx=X(m,0),ty=Y(m,0);if(l>9&&L>w&&T>22&&!(cb.cover?.()||[]).some(u=>tx-w/2<u[2]&&tx+w/2>u[0]&&ty-9<u[3]&&ty+9>u[1]))g.fillText('Nižší paluby',tx,ty)}}
  g.lineWidth=1.5;for(const pr of PLATE[d]){both(pr);g.fillStyle=d>8?C.open:d>2&&d<6?C.walk:C.hull;g.fill();g.strokeStyle=C.edge;g.stroke()}
  const fill=(r,c)=>{const q=rect(...r);if(seen(q)){g.fillStyle=c;g.fillRect(...q)}};
  for(const r of SOLID[d])fill(r,C.solid);
@@ -73,7 +73,8 @@ const free=()=>{const p=pad();return {w:Math.max(80,W-p.r-8),h:Math.max(80,H-p.t
 const smin=()=>{const f=free();return Math.min(up?f.h/304:f.w/304,up?f.w/44:f.h/44)};
 const aim=(x,z,k)=>{const f=free(),a=f.x-W/2,b=f.y-H/2;return up?[x+b/k,z-a/k,k]:[x-a/k,z-b/k,k]};
 function to(x,z,k,ms=450){const e=aim(x,z,k),b=[cx,cy,s];an=null;if(still.matches||!ms){[cx,cy,s]=e;return ask()}const t0=performance.now(),me=an={};(function f(){if(an!==me)return;const q=Math.min(1,(performance.now()-t0)/ms),w=1-Math.pow(1-q,3);s=b[2]*Math.pow(e[2]/b[2],w);cx=b[0]+(e[0]-b[0])*w;cy=b[1]+(e[1]-b[1])*w;ask();if(q<1)requestAnimationFrame(f);else an=null})()}
-function go(ms){const f=free();if(sel)return to(sel.x,sel.z,Math.min(12,f.w/24),ms);if(ven){const a=ven.x1-ven.x0+(ven.pt?22:12),b=ven.z1-ven.z0+(ven.pt?18:8);return to((ven.x0+ven.x1)/2,(ven.z0+ven.z1)/2,Math.min(11,up?Math.min(f.h/a,f.w/b):Math.min(f.w/a,f.h/b)),ms)}to(0,0,smin(),ms)}
+function go(ms){const f=free();if(sel)return to(sel.x,sel.z,Math.min(12,f.w/24),ms);if(ven){// ze seznamu se ukáže celá šířka lodi i s nejbližšími výtahy, po klepnutí v plánku bližší záběr
+ const a=Math.max(ven.x1-ven.x0+(ven.pt?22:12),wide?72:0),b=Math.max(ven.z1-ven.z0+(ven.pt?18:8),wide?46:0);return to((ven.x0+ven.x1)/2,(ven.z0+ven.z1)/2,Math.min(11,up?Math.min(f.h/a,f.w/b):Math.min(f.w/a,f.h/b)),ms)}to(0,0,smin(),ms)}
 const zoom=(a,b,k)=>{const p=inv(a,b);s*=k;s=Math.min(26,Math.max(smin(),s));const q=inv(a,b);cx+=p[0]-q[0];cy+=p[1]-q[1];lim();ask()};
 const P=new Map();let mv=0,last=0,t0=0,vel=null;const xy=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
 const shift=(a,b)=>{if(up){cy-=a/s;cx+=b/s}else{cx-=a/s;cy-=b/s}};
@@ -91,7 +92,7 @@ return {
  show(b){on=b;el.hidden=!b;if(b){this.size();ask()}},
  deck(n){d=n;sel=ven=rt=null;cv.setAttribute('aria-label',`Plánek paluby ${d}, ${DECK[d][0]}`);ask()},
  cabin(c){d=c.d;sel=c;ven=null;rt=route(c);cv.setAttribute('aria-label',`Plánek paluby ${d}, kajuta ${c.no}`);ask()},
- venue(v){d=v.d;ven=v;sel=rt=null;cv.setAttribute('aria-label',`Plánek paluby ${d}, ${v.n}`);ask()},
+ venue(v,near){d=v.d;ven=v;wide=!near;sel=rt=null;cv.setAttribute('aria-label',`Plánek paluby ${d}, ${v.n}`);ask()},
  clear(){sel=ven=rt=null;ask()},redraw:ask,night(n){night=n;ask()},go,
  size(){const b=el.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;R=Math.min(3,devicePixelRatio||1);if(cv.width!==Math.round(W*R)||cv.height!==Math.round(H*R)){cv.width=Math.round(W*R);cv.height=Math.round(H*R)}const o=up;up=W/H<.95;ask();return o!==up},
  key(k){const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[k];if(m){an=null;shift(...m);lim();ask()}else if(k==='+'||k==='-')zoom(W/2,H/2,k==='+'?1.3:1/1.3)},
