@@ -660,7 +660,7 @@ body:not(.vylv) .vyfab{display:none}
     <li>Loď: Costa Cruises (přehled lodi 2023, costacruises.com), Il Sole 24 Ore, Cruise Industry News, cruisemapper.com</li>
     <li>Placení: IEDOM (Martinik, Guadeloupe), Travelex, finder.com, vacationstmaarten.com, tripmasters.com</li>
     <li>Pobřeží Santo Dominga na mapě: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Caribbean GeoPortal), CC BY 4.0, zjednodušeno</li>
-      </ul></div></template>
+      <li>Lety: program cestovky, <a href="https://www.flightradar24.com/data/flights/ib265" target="_blank" rel="noopener">Flightradar24</a> a <a href="https://www.flightstats.com/v2/flight-tracker/IB/265" target="_blank" rel="noopener">FlightStats</a>, prosinec 2026</li></ul></div></template>
 </section>
 
 <section class="view" id="v-vydaje"></section>
@@ -934,7 +934,7 @@ const CHK=[['ex','Objednat výlety v tabulce ZFP (do 6. 12. 2026)'],['pas','Pas 
 /* ---------- sheet ---------- */
 const sw=$('#sw'),shb=$('#shb');
 let lockY=0;
-function openSheet(html,after){if(!document.body.classList.contains('lock')){lockY=scrollY;document.body.style.top=-lockY+'px';document.body.classList.add('lock')}shb.innerHTML=html;shb.scrollTop=0;sw.classList.add('on');sw.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{sw.classList.add('op');wireCars(shb);if(after)setTimeout(after,330)})}
+function openSheet(html,after){if(!document.body.classList.contains('lock')){lockY=scrollY;document.body.style.top=-lockY+'px';document.body.classList.add('lock')}shb.innerHTML=html;sw.classList.add('on');shb.scrollTop=0;sw.setAttribute('aria-hidden','false');requestAnimationFrame(()=>{sw.classList.add('op');wireCars(shb);if(after)setTimeout(after,330)})}
 function closeSheet(){sw.classList.remove('op');if(document.body.classList.contains('lock')){document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,lockY)}setTimeout(()=>{sw.classList.remove('on');sw.setAttribute('aria-hidden','true');shb.innerHTML=''},300)}
 $('#scrim').onclick=closeSheet;$('#shx').onclick=closeSheet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sw.classList.contains('on'))closeSheet()});
@@ -1364,12 +1364,12 @@ function menuSheet(){const nm=ls.get('name','Vítámvás');const n=new Date();
   renderCheck();loadAdm();doSync();
   $('#nmsave').onclick=()=>{ls.set('name',$('#nmin').value.trim());$('#nmst').textContent='Uloženo, načítám tabulku…';loadSignups().then(()=>{$('#nmst').textContent=ls.get('myauto',[]).length?`Nalezeno výletů: ${ls.get('myauto',[]).length}.`:'V tabulce jsem nic nenašel, nebo se nedala načíst.'})}}
 /* ---------- lety: čísla a časy z programu cestovky, terminály a letadla podle letového řádu Iberie (prosinec 2026) ---------- */
-const A320='Airbus A320 nebo A321, sedadla 3–3',A330='Airbus A330, sedadla 2–4–2',XLR='Nejčastěji Airbus A321XLR, sedadla 3–3, některé dny A330',VI=['Vídeň','VIE'],MA=['Madrid','MAD'],SD=['Santo Domingo','SDQ'],
- SDT='Terminál A, ověřte na tabuli',L798={n:'IB798',f:VI,t:MA,o:'07:05',i:'10:15',ot:'Terminál 1, přepážky 173–196',it:'Terminál T4',d:'3 h 10 min',a:A320,day:'ne 17. 1.'};
+const A320='Airbus A320 nebo A321, sedadla 3–3',A330='Airbus A330, sedadla 2–4–2',MIX='Airbus A330 (sedadla 2–4–2) nebo A321XLR (3–3), typ se střídá',A33X='Většinou Airbus A330, sedadla 2–4–2',VI=['Vídeň','VIE'],MA=['Madrid','MAD'],SD=['Santo Domingo','SDQ'],
+ SDT='Nejspíš terminál A, ověřte na tabuli',L798={n:'IB798',f:VI,t:MA,o:'07:05',i:'10:15',ot:'Terminál 1, přepážky 173–196',it:'Terminál T4',d:'3 h 10 min',a:A320,day:'ne 17. 1.'};
 const FLT={
- out:{h:'Let do Santo Dominga',A:{legs:[L798,{n:'IB265',f:MA,t:SD,o:'12:05',i:'16:40',ot:'Terminál T4S',it:SDT,d:'9 h 35 min',a:XLR,day:'ne 17. 1.'}],w:'1 h 50 min',c:'Z T4 jede do T4S podzemní vlak, trvá asi 3 minuty. Po něm vás čeká pasová kontrola, jděte proto rovnou k odletu.'},
+ out:{h:'Let do Santo Dominga',A:{legs:[L798,{n:'IB265',f:MA,t:SD,o:'12:05',i:'16:40',ot:'Terminál T4S',it:SDT,d:'9 h 35 min',a:MIX,day:'ne 17. 1.'}],w:'1 h 50 min',c:'Z T4 jede do T4S podzemní vlak, trvá asi 3 minuty. Po něm vás čeká pasová kontrola, jděte proto rovnou k odletu.'},
   B:{legs:[L798,{n:'IB263',f:MA,t:SD,o:'16:15',i:'20:30',ot:'Terminál T4S',it:SDT,d:'9 h 15 min',a:A330,day:'ne 17. 1.'}],w:'6 h',c:'Z T4 jede do T4S podzemní vlak, trvá asi 3 minuty. Po něm vás čeká pasová kontrola. Času je dost i na oběd.'}},
- back:{h:'Let domů',A:{legs:[{n:'IB266',f:SD,t:MA,o:'18:10',i:'07:40',nx:1,ot:SDT,it:'Terminál T4S',d:'8 h 30 min',a:XLR,day:'po 25. 1.'},{n:'IB791',f:MA,t:VI,o:'08:40',i:'11:40',ot:'Terminál T4',it:'Terminál 3',d:'3 h',a:A320,day:'út 26. 1.'}],w:'1 h',warn:1,c:'Přestup je krátký. Po příletu na T4S jděte hned přes pasovou kontrolu na vlak do T4. Kdyby se let ze Santo Dominga zpozdil, obraťte se na přepážku Iberie, další let do Vídně je v 16:00.'},
+ back:{h:'Let domů',A:{legs:[{n:'IB266',f:SD,t:MA,o:'18:10',i:'07:40',nx:1,ot:SDT,it:'Terminál T4S',d:'8 h 30 min',a:A33X,day:'po 25. 1.'},{n:'IB791',f:MA,t:VI,o:'08:40',i:'11:40',ot:'Terminál T4',it:'Terminál 3',d:'3 h',a:A320,day:'út 26. 1.'}],w:'1 h',warn:1,c:'Přestup je krátký. Po příletu na T4S jděte hned přes pasovou a bezpečnostní kontrolu na vlak do T4. Kdyby se let ze Santo Dominga zpozdil, obraťte se na přepážku Iberie. Do Vídně letí znovu v 16:00.'},
   B:{legs:[{n:'IB264',f:SD,t:MA,o:'22:05',i:'11:20',nx:1,ot:SDT,it:'Terminál T4S',d:'8 h 15 min',a:A330,day:'po 25. 1.'},{n:'IB795',f:MA,t:VI,o:'16:00',i:'19:05',ot:'Terminál T4',it:'Terminál 3',d:'3 h 05 min',a:A320,day:'út 26. 1.'}],w:'4 h 40 min',c:'Z T4S projdete pasovou kontrolou a podzemní vlak vás za 3 minuty doveze do T4.'}}};
 // který řádek itineráře patří ke kterému letu
 const flOf=(i,e)=>{const m=/^(Odlet|Přílet)/.exec(e[1]);if(!m)return null;const k=i<5?'out':'back',L=FLT[k][flight()].legs;return {k,n:L[m[1]==='Odlet'?0:1].n}};
