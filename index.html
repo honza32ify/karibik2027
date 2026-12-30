@@ -157,7 +157,7 @@ body.stop .back{display:inline-flex}
 .plan div b{display:block;color:var(--tint);font-size:12px;margin-bottom:4px}
 .plan div span{display:block;margin-bottom:4px;overflow-wrap:anywhere}
 .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.tag.in{background:var(--tintbg);color:var(--tint)}.tag.pay{background:var(--orbg);color:var(--or)}
+.tag.in{background:var(--tintbg);color:var(--tint)}.tag.pay{display:inline-block;background:var(--orbg);color:var(--or)}
 /* pay meter */
 .meter{display:flex;gap:3px;margin-top:4px}.meter i{width:18px;height:6px;border-radius:3px;background:var(--fill)}.meter i.on{background:var(--tint)}.meter.c i.on{background:var(--or)}
 .pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
@@ -871,8 +871,8 @@ ship:['Loď Costa Favolosa','palubní měna',3,1,['Na lodi se platí Costa Card 
 
 const DECKS=[
 [14,'Las Dueñas','Nejvyšší paluba',[],[],'Nejvyšší sluneční paluba. Přesné rozmístění ukazuje oficiální plán Costa.'],
-[12,'El Prado','Sport a horní patro spa',[['Solemio Spa, horní patro','wellness s výhledem na moře','pay'],['Běžecká dráha','kolem paluby','in'],['Víceúčelové hřiště','záď','in'],['Golfový simulátor','','pay']],[['Solemio Spa'],['Běžecká dráha'],['Hřiště']],''],
-[11,'Luxembourg','Spa, bazén pod střechou',[['Solemio Spa','6 000 m² na dvou palubách: posilovna (od 16 let), thalasso bazén, sauny, turecká lázeň','pay'],['Posilovna Technogym','s výhledem na moře, v ceně','in'],['Lido Belvedere','bazén se zatahovací skleněnou střechou, vířivka, výjezd tobogánu','in'],['Sunset Lounge Bar','terasa s výhledem na moře','in'],['Club Restaurant','pro apartmá a C Club','pay']],[['Solemio Spa'],['Lido Belvedere'],[]],''],
+[12,'El Prado','Sport a horní patro spa',[['Solemio Spa, horní patro','wellness s výhledem na moře','pay'],['Běžecká dráha','kolem paluby','in'],['Víceúčelové hřiště','záď','in'],['Sunset Lounge Bar','terasa s výhledem na moře, nápoje nejsou v balíčku My Drinks','pay'],['Golfový simulátor','','pay']],[['Solemio Spa'],['Běžecká dráha'],['Hřiště']],''],
+[11,'Luxembourg','Spa, bazén pod střechou',[['Solemio Spa','6 000 m² na dvou palubách: posilovna (od 16 let), thalasso bazén, sauny, turecká lázeň','pay'],['Posilovna Technogym','s výhledem na moře, v ceně','in'],['Lido Belvedere','bazén se zatahovací skleněnou střechou, vířivka, výjezd tobogánu','in'],['Club Restaurant','pro apartmá a C Club','pay']],[['Solemio Spa'],['Lido Belvedere'],[]],''],
 [10,'Escorial','Pizzerie a balkon u bazénu',[['Pizzeria Pummid’Oro','pizza z kvásku','pay'],['Bufet Ca’ d’Oro, horní patro','','in'],['Balkon nad bazénem Ondina','lehátka','in'],['Kajuty se vstupem do spa','','in']],[[],[],[]],''],
 [9,'Villa Borghese','Bazény a bufet',[['Lido dell’Ondina','bazén se zatahovací střechou, 2 vířivky, velká LED obrazovka','in'],['Bufet Ca’ d’Oro','po přestavbě 2022 obnovený','in'],['Lido di Porpora','bazén a 2 vířivky na zádi','in'],['Aperol Spritz Bar','','in'],['The Salty Beach Street Food','burgery, focaccie, hranolky, večer','pay']],[['Lido dell’Ondina'],['Bufet Ca’ d’Oro'],['Lido di Porpora']],''],
 [8,'Encelado','Kajuty a můstek',[['Kajuty','','in']],[],'Kajuty po celé délce, na přídi velitelský můstek.'],
@@ -884,7 +884,7 @@ const DECKS=[
 [2,'Alhambra','Kajuty',[['Vnitřní a vnější kajuty','','in']],[],'Kajuty po celé délce.'],
 [1,'Babilonia','Kajuty',[['Vnitřní a vnější kajuty','','in']],[],'Kajuty po celé délce.']
 ];
-const INCL=[['Hlavní restaurace a bufet','servírované večeře, bufet celý den','in'],['Čas večeře a stůl','přidělí se na lodi, přání zadáte v MyCosta','in'],['Nápoje My Drinks','balíček je v ceně zájezdu','in'],['Bazény, vířivky, posilovna','lehátka a osušky','in'],['Divadlo, diskotéka, show','','in'],['Pizzeria Pummid’Oro','paluba 10','pay'],['Sushino, Teppanyaki','paluba 5, rezervace','pay'],['Archipelago','paluba 3, rezervace','pay'],['The Salty Beach','paluba 9','pay'],['Spa procedury a termální zóna','paluby 11–12','pay'],['Wi-Fi, kino 4D, kasino','','pay']];
+const INCL=[['Hlavní restaurace a bufet','servírované večeře, bufet celý den','in'],['Čas večeře a stůl','přidělí se na lodi, přání zadáte v MyCosta','in'],['Nápoje My Drinks','balíček je v ceně zájezdu, neplatí v Sunset Lounge Baru','in'],['Sunset Lounge Bar','paluba 12, nápoje jsou jen v dražším balíčku My Drinks Plus','pay'],['Bazény, vířivky, posilovna','lehátka a osušky','in'],['Divadlo, diskotéka, show','','in'],['Pizzeria Pummid’Oro','paluba 10','pay'],['Sushino, Teppanyaki','paluba 5, rezervace','pay'],['Archipelago','paluba 3, rezervace','pay'],['The Salty Beach','paluba 9','pay'],['Spa procedury a termální zóna','paluby 11–12','pay'],['Wi-Fi, kino 4D, kasino','','pay']];
 
 const DAYS=[
 ['17. 1.','ne',[['07:05','Odlet z Vídně'],['16:40','Přílet do Santo Domingo, hotel','A'],['20:30','Přílet do Santo Domingo, hotel','B']],'santo-domingo'],
@@ -1272,7 +1272,7 @@ function focusStop(){if(geoStop)return geoStop;const di=dayIdx();if(di>9)return 
 const TIPS=[
  ['Aplikace Costa','Stáhněte si ji ještě doma, odkazy najdete v záložce Loď.','#lod',-1],
  ['Costa Card','Do 24 hodin od nalodění ji propojte s platební kartou, jinak se skládá záloha asi 150 USD nebo € na osobu.','pay:ship',1],
- ['Nápoje v ceně','Balíček My Drinks máte v ceně zájezdu.','#lod',1],
+ ['Nápoje v ceně','Balíček My Drinks máte v ceně zájezdu. Neplatí v Sunset Lounge Baru na palubě 12, tam se nápoje platí zvlášť.','#lod',1],
  ['Den na moři 19. 1.','Bazény, vířivky a posilovna jsou v ceně, spa a termální zóna na palubách 11 a 12 za příplatek.','#more',2],
  ['Měna na palubě','Na karibských plavbách se na lodi účtuje v USD. Ověřte si to na palubě.','pay:ship',1],
  ['21. 1. ve 23:00','Karneval Martinique fest na palubě v zálivu Martiniku.','#martinik',4],
